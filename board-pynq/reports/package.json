@@ -1,0 +1,113 @@
+{
+  "bit_header": {
+    "a": "system_wrapper;UserID=0XFFFFFFFF;Version=2026.2;SW_CRC=71713f36",
+    "b": "7z020clg400",
+    "c": "2026/12/16",
+    "d": "15:04:02"
+  },
+  "clock_mhz": 50.0,
+  "fixture_validation": {
+    "array_names": [
+      "blur",
+      "clean",
+      "dataset",
+      "expected_imam_mode0",
+      "expected_imam_mode1",
+      "expected_utama_mode0",
+      "expected_utama_mode1",
+      "imam_arithmetic",
+      "main_arithmetic",
+      "noisy",
+      "sample_index",
+      "source_file",
+      "source_id",
+      "split"
+    ],
+    "dtype": "uint8",
+    "image_arrays_checked": 7,
+    "sample_index": 0,
+    "shape": [
+      64,
+      64
+    ],
+    "source_id": 6773
+  },
+  "hardware_run": false,
+  "notebook_validation": {
+    "clock_guard_mhz": 50,
+    "mode_sequence": [
+      0,
+      1,
+      0
+    ],
+    "python_syntax": "passed",
+    "run_hardware_default": false
+  },
+  "overlay": {
+    "base_address": "0x41200000"
+  },
+  "part": "xc7z020clg400-1",
+  "role": "Utama",
+  "rom_files_checked": 12,
+  "run_json_sha256": "c6196eb68da69150fa7f5c82cf8fc60e0b2726807b405349875a572d3eec970d",
+  "run_manifest": "fpga/reports/pynq_utama_1216144923/run.json",
+  "run_stage": "overlay_generated",
+  "sha256": {
+    "package_files": {
+      "Demo_Utama.ipynb": "85edda5b441e98177a5b7516a903715f264fc8cd9941f0bfcc4b871bb5d3fe67",
+      "MULAI.txt": "14af02bae0320f39a3f03d7b853dd2fda381ab2375075da72da3cac9b74b6d0f",
+      "contoh.npz": "56a01aff7487a45992d49bd97495354fca406bc63fc736b4e4fad7637c00b954",
+      "utama_p8.bit": "f87a5dc059e43efb3c2898b3de0c42fb5f3ea245e06ef4d2d924728ef89d083e",
+      "utama_p8.hwh": "30bcb21b0ed809ea27dc0f63fd7956448fa831324538e2c18672656fda6a7763"
+    },
+    "run_inputs": {
+      "cnn_proposed_top.v": "5b8d6f05a5b121f2dce4cf0768d924ed0e286a4e28a95ac41a2934764c5e4a86",
+      "cnn_row_banks.v": "72e75e8f8bf8f120c73598c2322efb93dc4b38cb87d75c822d94c79376b1296f",
+      "cnn_row_window3x3.v": "72ca4c7159476766817290b79b2b0411bcd0bdca59a19daab064982ccba480d8",
+      "cnn_shared_frame_core.v": "d04ac1d470f193edc85edbfed5c3f0cdfd326e1062092452d394211ca96aa228",
+      "cnn_spatial_mac.v": "59fbe31b2a3d170b9590b5daab8f383a7e54bfdd7efe120b713097532f1ee724",
+      "pynq_p8_bridge.v": "0acec47172686b34b32863962f569a718969eeffc5fd164d27abdc371f9bc09d",
+      "trained_64x64/mode0_denoise_b1.mem": "e82d155e895cbd42b2f5b5873203a0d4456f398f2688877163ca4f55bf7ef5f3",
+      "trained_64x64/mode0_denoise_b2.mem": "7b7c54f7647c3fa27181f060587ea15d04b211a7be036c479d54a746ec92ce1a",
+      "trained_64x64/mode0_denoise_b3.mem": "ba0d61fa721c40e401bb6feafb9abd90842e8e723855c1c28b3093484b4a798b",
+      "trained_64x64/mode0_denoise_w1.mem": "5bb0c123c18197f3f163135f86cfabde074b889df227f449d794ca68d3fb259e",
+      "trained_64x64/mode0_denoise_w2.mem": "7d16ed0a0e1050568ad7b6964f08e166a6214f01cfb3de18b6a66b94a13cae84",
+      "trained_64x64/mode0_denoise_w3.mem": "c21ec0385b6f0c9b11fa86863ab3bdee77b6a4fd1a3ff486cb39d24afc937025",
+      "trained_64x64/mode1_deblur_b1.mem": "6dc0b887e4e7d7a1b29fd8a6f7410c8962cd2bb2436d75436041c9b2a21fc8e5",
+      "trained_64x64/mode1_deblur_b2.mem": "b00145f94026b2a29d03cc406902ee4d930e1c368b4d30130bc25a7d8bdcc819",
+      "trained_64x64/mode1_deblur_b3.mem": "23e9d1c368a4a6a7e55a808adc3c3be856f335fb6a411ca326bcb49531d2f1f5",
+      "trained_64x64/mode1_deblur_w1.mem": "a793dc13dcf708f0db054d89d6fb10271b2cfddfd4a5d3fe0d408290794c3b26",
+      "trained_64x64/mode1_deblur_w2.mem": "2a46a5451f8ebe7d417c07f00e79a7a95abaa200011a4a2ee48e2534308446f3",
+      "trained_64x64/mode1_deblur_w3.mem": "fb2e49c61e3f5756dcae1319d858d5cc1cac02cedc30f691e25223233b00b141"
+    },
+    "run_manifest": "c6196eb68da69150fa7f5c82cf8fc60e0b2726807b405349875a572d3eec970d",
+    "synthesized_roms": {
+      "trained_64x64/mode0_denoise_b1.mem": "e82d155e895cbd42b2f5b5873203a0d4456f398f2688877163ca4f55bf7ef5f3",
+      "trained_64x64/mode0_denoise_b2.mem": "7b7c54f7647c3fa27181f060587ea15d04b211a7be036c479d54a746ec92ce1a",
+      "trained_64x64/mode0_denoise_b3.mem": "ba0d61fa721c40e401bb6feafb9abd90842e8e723855c1c28b3093484b4a798b",
+      "trained_64x64/mode0_denoise_w1.mem": "5bb0c123c18197f3f163135f86cfabde074b889df227f449d794ca68d3fb259e",
+      "trained_64x64/mode0_denoise_w2.mem": "7d16ed0a0e1050568ad7b6964f08e166a6214f01cfb3de18b6a66b94a13cae84",
+      "trained_64x64/mode0_denoise_w3.mem": "c21ec0385b6f0c9b11fa86863ab3bdee77b6a4fd1a3ff486cb39d24afc937025",
+      "trained_64x64/mode1_deblur_b1.mem": "6dc0b887e4e7d7a1b29fd8a6f7410c8962cd2bb2436d75436041c9b2a21fc8e5",
+      "trained_64x64/mode1_deblur_b2.mem": "b00145f94026b2a29d03cc406902ee4d930e1c368b4d30130bc25a7d8bdcc819",
+      "trained_64x64/mode1_deblur_b3.mem": "23e9d1c368a4a6a7e55a808adc3c3be856f335fb6a411ca326bcb49531d2f1f5",
+      "trained_64x64/mode1_deblur_w1.mem": "a793dc13dcf708f0db054d89d6fb10271b2cfddfd4a5d3fe0d408290794c3b26",
+      "trained_64x64/mode1_deblur_w2.mem": "2a46a5451f8ebe7d417c07f00e79a7a95abaa200011a4a2ee48e2534308446f3",
+      "trained_64x64/mode1_deblur_w3.mem": "fb2e49c61e3f5756dcae1319d858d5cc1cac02cedc30f691e25223233b00b141"
+    },
+    "verification_artifacts": {
+      "routed_timing_report": "a6622f0f91b46c56875c0e431803256b8dcacfab96524712176b0f68a5ccc41d",
+      "run_bitstream": "f87a5dc059e43efb3c2898b3de0c42fb5f3ea245e06ef4d2d924728ef89d083e",
+      "run_hwh": "30bcb21b0ed809ea27dc0f63fd7956448fa831324538e2c18672656fda6a7763"
+    },
+    "zip": "06205d2af08eb5e28f9ba076448e925a1b380c24c8332ab6bb6a30dc5aecd12a"
+  },
+  "timing": {
+    "constraints_met": true,
+    "whs_ns": 0.049,
+    "wns_ns": 5.157
+  },
+  "variant": "utama",
+  "zip_inner_folder": "Utama_50MHz",
+  "zip_name": "Utama_PYNQ_Z1_50MHz.zip"
+}
