@@ -1,0 +1,34 @@
+LSI DESIGN CONTEST 2027 / EL4013 VLSI - Ringkasan (dibuat 5 Des 2026)
+
+TANGGAL PENTING
+- UAS (presentasi): Jum 18 Des 2026, 08.00-11.00 WIB, Lab IC Design PAU lt. 4, 15-20 menit/kelompok.
+  (Pengumuman lama 30 Nov masih bilang Sel 15 Des - konfirmasi ke dosen.)
+- Tubes: Min 3 Jan 2027, 23.59 WIB via Google Form:
+  https://docs.google.com/forms/d/e/1FAIpQLSfMFvIIHmxVYuZNmfec7vSrufbphc1tXsxEfdAG24V3vDIPxQ/viewform?usp=header
+  Isi: slide UAS final, dokumen tutorial, file video demo (maks 10 menit), paper IEEE (English), zip source (SW, RTL, FPGA).
+- Laporan kontes: 31 Jan 2027. Presentasi kontes: Jum 5 Mar 2027, Chitose, Hokkaido.
+
+KONTES
+- Klasifikasi 4 kelas (cat, dog, deer, horse), input 32x32.
+- Wajib: laporan sintesis untuk AMD Spartan-7 XC7S25CSGA225-1 (Vivado 2025.2 disarankan).
+- Spesifikasi: https://www.lsi-contest.com/shiyou_1e.html
+
+BOARD ZERO7
+- HAT untuk Raspberry Pi 5 (daya + I/O dari Pi). Upload .bit via programmer JTAG (manual: "JTAG-H53") + USB.
+- Peminjaman (Indonesia): Prof. Trio Adiono, tadiono@itb.ac.id, subjek "Zero7 board <kampus> <nama>".
+
+KONTAK
+- Prof. Trio Adiono, Infall Syafalni (dosen). Nomor Bu Putri: lihat balasan Pak Infall di pengumuman LSI Contest 2027 (2 Nov) di Teams.
+
+DRAFT WA KE PROF. TRIO
+Selamat pagi Prof. Trio, mohon maaf mengganggu. Saya [Nama], mahasiswa EL4013 Perancangan Sistem VLSI ITB, kelompok [nomor]. Saya ingin meminjam board ZERO7 untuk LSI Design Contest 2027. Apakah Raspberry Pi 5 dan programmer JTAG-nya juga ikut dipinjamkan, Prof? Terima kasih banyak, Prof.
+
+BELUM ADA DI ZIP INI (ambil sendiri dari Teams > Files > General)
+- Timeline LSI dan Final Exam.pdf
+- Panduan_Penggunaan_AI_dalam_Penulisan_Paper_IEEE.pdf
+
+ISI FOLDER
+01_Panduan            : panduan pemula final project (PDF)
+02_ZERO7_Manual       : manual setup Raspberry Pi + ZERO7, tabel koneksi pin FPGA
+03_ZERO7_Sample       : file contoh resmi (constraint .xdc, Verilog, Python Pi)
+04_Spesifikasi_Kontes : halaman spesifikasi kontes (HTML) + gambarnya

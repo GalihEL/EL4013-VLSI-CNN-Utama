@@ -1,0 +1,21 @@
+{
+  "report_dir": "fpga/reports/20261205T2354447161863Z",
+  "target_part": "xc7s25csga225-1",
+  "requested": {
+    "pes": [
+      8
+    ],
+    "variant": "Baseline",
+    "sizes": [
+      64
+    ]
+  },
+  "runs": [
+    {
+      "name": "baseline_64_p8",
+      "exit_code": 42,
+      "console": "baseline_64_p8_console.log"
+    }
+  ],
+  "vivado_launch_license_failure": true
+}

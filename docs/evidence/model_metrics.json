@@ -1,0 +1,1864 @@
+{
+  "128x128_native_stress": {
+    "cases": [
+      {
+        "case_id": "astronaut_y313_x299",
+        "clean_sha256": "3069063f643498bc8a49479475ef9aaa451d0198d69efb53a098fa9f25b59a15",
+        "coordinate_yx": [
+          313,
+          299
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "Gaussian noise sigma=25, numpy.default_rng(seed=202), clip then np.rint to uint8",
+        "degraded_sha256": "e496ef1aeea0efb49b9df8b332752bd66a845ea0773d30d3ccae79eda34c864d",
+        "mode": 0,
+        "psnr_db": {
+          "degraded": 21.852091604521174,
+          "fp32": 28.345837428230855,
+          "int8": 28.33790633710169
+        },
+        "role": "denoise",
+        "source_file": "astronaut.png",
+        "source_file_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+        "source_image_pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "source_native_shape": [
+          512,
+          512,
+          3
+        ],
+        "ssim": {
+          "degraded": 0.31405525741217466,
+          "fp32": 0.5856197718283527,
+          "int8": 0.5810748092928076
+        }
+      },
+      {
+        "case_id": "camera_y067_x066",
+        "clean_sha256": "429cf016ee4866e8c10068d5c5b82529d17f079a100ab8fd9875dd02f9dc6e69",
+        "coordinate_yx": [
+          67,
+          66
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "Gaussian noise sigma=25, numpy.default_rng(seed=202), clip then np.rint to uint8",
+        "degraded_sha256": "3fbf4c288c0ce2d045f8d692ffa930ac7673e21872d16db4ff5c771870dd7368",
+        "mode": 0,
+        "psnr_db": {
+          "degraded": 20.799092608039544,
+          "fp32": 29.10680592639833,
+          "int8": 29.184603152566176
+        },
+        "role": "denoise",
+        "source_file": "camera.png",
+        "source_file_sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+        "source_image_pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+        "source_native_shape": [
+          512,
+          512
+        ],
+        "ssim": {
+          "degraded": 0.25824823593976903,
+          "fp32": 0.7270262325201972,
+          "int8": 0.7335909687007316
+        }
+      },
+      {
+        "case_id": "chelsea_y031_x231",
+        "clean_sha256": "2a99ce930d86c7b47ea522cb120e7a9063c4417fe4d2ac1b36ff28a070ed3b0a",
+        "coordinate_yx": [
+          31,
+          231
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "Gaussian noise sigma=25, numpy.default_rng(seed=202), clip then np.rint to uint8",
+        "degraded_sha256": "76b563e36196e41b0528e08f73ba156032dd3095cf7484e258b8f1a66b2e45dd",
+        "mode": 0,
+        "psnr_db": {
+          "degraded": 20.23396601157732,
+          "fp32": 28.177284167271623,
+          "int8": 28.19285287322044
+        },
+        "role": "denoise",
+        "source_file": "chelsea.png",
+        "source_file_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+        "source_image_pixel_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "source_native_shape": [
+          300,
+          451,
+          3
+        ],
+        "ssim": {
+          "degraded": 0.41168261807057926,
+          "fp32": 0.7428486146390844,
+          "int8": 0.742294503461628
+        }
+      },
+      {
+        "case_id": "astronaut_y313_x299",
+        "clean_sha256": "3069063f643498bc8a49479475ef9aaa451d0198d69efb53a098fa9f25b59a15",
+        "coordinate_yx": [
+          313,
+          299
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "notebook 5x5 motion/Gaussian blur with reflect padding, clip then np.rint to uint8",
+        "degraded_sha256": "5d33435268b23254e6d6d6769089cbfbc396210d475252b52cd1fdb3c9f8f198",
+        "mode": 1,
+        "psnr_db": {
+          "degraded": 28.335207610242392,
+          "fp32": 31.907144665373167,
+          "int8": 31.85058321092598
+        },
+        "role": "deblur",
+        "source_file": "astronaut.png",
+        "source_file_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+        "source_image_pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "source_native_shape": [
+          512,
+          512,
+          3
+        ],
+        "ssim": {
+          "degraded": 0.9436464015754902,
+          "fp32": 0.9735481583004704,
+          "int8": 0.9731918343270723
+        }
+      },
+      {
+        "case_id": "camera_y067_x066",
+        "clean_sha256": "429cf016ee4866e8c10068d5c5b82529d17f079a100ab8fd9875dd02f9dc6e69",
+        "coordinate_yx": [
+          67,
+          66
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "notebook 5x5 motion/Gaussian blur with reflect padding, clip then np.rint to uint8",
+        "degraded_sha256": "d0add7f7d5268367c7e5ca12dd2f24083b7d1a256c9ff5630a203d9a2da2bdc9",
+        "mode": 1,
+        "psnr_db": {
+          "degraded": 30.440418102972306,
+          "fp32": 34.30372917519629,
+          "int8": 34.20337049256521
+        },
+        "role": "deblur",
+        "source_file": "camera.png",
+        "source_file_sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+        "source_image_pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+        "source_native_shape": [
+          512,
+          512
+        ],
+        "ssim": {
+          "degraded": 0.9510715398874924,
+          "fp32": 0.9643513787466749,
+          "int8": 0.9618488321136721
+        }
+      },
+      {
+        "case_id": "chelsea_y031_x231",
+        "clean_sha256": "2a99ce930d86c7b47ea522cb120e7a9063c4417fe4d2ac1b36ff28a070ed3b0a",
+        "coordinate_yx": [
+          31,
+          231
+        ],
+        "crop_shape": [
+          128,
+          128
+        ],
+        "degradation": "notebook 5x5 motion/Gaussian blur with reflect padding, clip then np.rint to uint8",
+        "degraded_sha256": "d73e355faded2728cf2c583f75740dfd501e238d0074a12e33bb61932a2c7180",
+        "mode": 1,
+        "psnr_db": {
+          "degraded": 30.408714140677727,
+          "fp32": 32.33700144717352,
+          "int8": 32.34022133193781
+        },
+        "role": "deblur",
+        "source_file": "chelsea.png",
+        "source_file_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+        "source_image_pixel_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "source_native_shape": [
+          300,
+          451,
+          3
+        ],
+        "ssim": {
+          "degraded": 0.8383886965630313,
+          "fp32": 0.9051974928941539,
+          "int8": 0.9040310991806334
+        }
+      }
+    ],
+    "coordinate_convention": "top-left (y, x) in native grayscale image; 128x128 crop; coordinates selected with seed 999 and fixed by the accepted contract",
+    "degradation_byte_rounding": "clip each notebook degradation to [0,255], then np.rint to uint8 before inference and scoring",
+    "grayscale_conversion": "camera is retained as uint8 grayscale; RGB sources use skimage.color.rgb2gray then scale to [0,255]; clean metric bytes use img_as_ubyte rounding",
+    "image_source": "directly read installed scikit-image 0.26.0 PNG files; each file is checked against its package SHA-256 with no data accessor or download",
+    "license_provenance": {
+      "astronaut.png": "NASA public domain, as documented for scikit-image sample data",
+      "camera.png": "CC0, as documented for scikit-image sample data",
+      "chelsea.png": "CC0, as documented for scikit-image sample data"
+    },
+    "mode0_noise": "Gaussian sigma=25 generated over the ordered three-crop stack by numpy.default_rng(seed=202)",
+    "mode1_blur": "same notebook 5x5 motion/Gaussian kernel and torch reflect padding applied to native grayscale float crops",
+    "separate_from_64x64_benchmark": true
+  },
+  "64x64": {
+    "dataset": "Flowers102_grayscale_64x64",
+    "evaluated_pair_count_per_mode": 30,
+    "mode_summaries": {
+      "mode0_denoise": {
+        "checks": {
+          "all_conv1_densities": true,
+          "all_conv2_densities": true,
+          "fp32_int8_abs_psnr_gap": true,
+          "int8_psnr_gain": true,
+          "pair_count": true
+        },
+        "fp32_int8_abs_psnr_gap_db": 0.019341846147575836,
+        "hidden_activation_minima": {
+          "conv1": {
+            "minimum_case_id": "fixture_pair_010",
+            "minimum_density": 0.59185791015625,
+            "minimum_nonzero_count": 19394,
+            "required_strictly_greater_than": 0.1
+          },
+          "conv2": {
+            "minimum_case_id": "fixture_pair_012",
+            "minimum_density": 0.652557373046875,
+            "minimum_nonzero_count": 21383,
+            "required_strictly_greater_than": 0.1
+          }
+        },
+        "input_array": "noisy",
+        "int8_psnr_gain_over_degraded_db": 9.855578917156489,
+        "mean": {
+          "degraded": {
+            "psnr_db": 20.61840956103404,
+            "ssim": 0.2838482307493972
+          },
+          "fp32": {
+            "psnr_db": 30.493330324338103,
+            "ssim": 0.7776449008659065
+          },
+          "int8": {
+            "psnr_db": 30.473988478190527,
+            "ssim": 0.7766110313270301
+          }
+        },
+        "mode": 0,
+        "pair_count": 30,
+        "passed": true,
+        "per_image": [
+          {
+            "case_id": "fixture_pair_000",
+            "clean_sha256": "8c3f460053fbd460e4b03e6fe14647398e46a73fe96e64bd8367f85dd403cac6",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20630,
+            "conv1_nonzero_density": 0.62957763671875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21432,
+            "conv2_nonzero_density": 0.654052734375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "7d32d4d6c070f870fc7c8a7bb667fd5e6efc19f539c9ac136f3ff44ee91c1fde",
+            "pair_index": 0,
+            "psnr_db": {
+              "degraded": 20.90038378570547,
+              "fp32": 29.58517654381962,
+              "int8": 29.575555858512526
+            },
+            "ssim": {
+              "degraded": 0.3595066318694829,
+              "fp32": 0.7899058302903025,
+              "int8": 0.786979449262642
+            }
+          },
+          {
+            "case_id": "fixture_pair_001",
+            "clean_sha256": "7db513233553b17591bcfbbc93390cb356b28a650f265168a577ce92ee88b85d",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19421,
+            "conv1_nonzero_density": 0.592681884765625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22265,
+            "conv2_nonzero_density": 0.679473876953125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "abe8ecc1e11ffe7aef0e840902735fd91fae53cc9a14a72fd13ab6fd0cf3df47",
+            "pair_index": 1,
+            "psnr_db": {
+              "degraded": 19.94419772910411,
+              "fp32": 31.360011634001843,
+              "int8": 31.408967858769348
+            },
+            "ssim": {
+              "degraded": 0.18092219031263845,
+              "fp32": 0.7353537454829916,
+              "int8": 0.7370601200235484
+            }
+          },
+          {
+            "case_id": "fixture_pair_002",
+            "clean_sha256": "25e5083bcc0ef5a1dc8f2df02719c6784ac203b69c4bad563af850190dd81a65",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 21450,
+            "conv1_nonzero_density": 0.65460205078125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21904,
+            "conv2_nonzero_density": 0.66845703125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "3c81c94abff775852861abd82604d963bd7f06377de997446c1674b7b1b809f3",
+            "pair_index": 2,
+            "psnr_db": {
+              "degraded": 21.700510424688886,
+              "fp32": 30.278771144829648,
+              "int8": 30.05517587798082
+            },
+            "ssim": {
+              "degraded": 0.2272549359714704,
+              "fp32": 0.6559242712970643,
+              "int8": 0.6468417973230839
+            }
+          },
+          {
+            "case_id": "fixture_pair_003",
+            "clean_sha256": "09466c67f5c93fd9dc7969176a0e85b34ced5d34100e14eba4b5468032c8e126",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19878,
+            "conv1_nonzero_density": 0.60662841796875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21934,
+            "conv2_nonzero_density": 0.66937255859375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "d40bcf6e9b382e373e73df75154c542467b711f119ec10185ca7fb0d20292090",
+            "pair_index": 3,
+            "psnr_db": {
+              "degraded": 20.192403738369403,
+              "fp32": 29.932469628252907,
+              "int8": 29.95507244971644
+            },
+            "ssim": {
+              "degraded": 0.4029831161478719,
+              "fp32": 0.8427684296379708,
+              "int8": 0.8440476043152209
+            }
+          },
+          {
+            "case_id": "fixture_pair_004",
+            "clean_sha256": "ca71daaf850a3ba6c6db5ea70b847470b79417c2623ef3a6fee3ee460f1fca86",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 22188,
+            "conv1_nonzero_density": 0.6771240234375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21898,
+            "conv2_nonzero_density": 0.66827392578125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "8b214fdc14f049a3a36f6bf169e537e5d1db540afe59ab701d1850abc752b3fd",
+            "pair_index": 4,
+            "psnr_db": {
+              "degraded": 22.769308152521642,
+              "fp32": 33.368883428232586,
+              "int8": 32.90517696782441
+            },
+            "ssim": {
+              "degraded": 0.13573515985297796,
+              "fp32": 0.7469592296249076,
+              "int8": 0.7249972267031679
+            }
+          },
+          {
+            "case_id": "fixture_pair_005",
+            "clean_sha256": "28f035ae3da46b12f84bea0f1c58059d5d1b139bd9063f58c682e3c45890be17",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 21943,
+            "conv1_nonzero_density": 0.669647216796875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21877,
+            "conv2_nonzero_density": 0.667633056640625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "f1e64332c7eb0aeac6b56ff7e96dcd354d675d64f42a05d6758ef8a24671258e",
+            "pair_index": 5,
+            "psnr_db": {
+              "degraded": 20.765976821613496,
+              "fp32": 29.63283617964307,
+              "int8": 29.573412176311457
+            },
+            "ssim": {
+              "degraded": 0.27641655841320495,
+              "fp32": 0.7354923389171346,
+              "int8": 0.7374923206721651
+            }
+          },
+          {
+            "case_id": "fixture_pair_006",
+            "clean_sha256": "6df30203854e783a1da86d35c4a1ecba66de2d14d00a3e9bc44ab6b16b7dca5a",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20866,
+            "conv1_nonzero_density": 0.63677978515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21840,
+            "conv2_nonzero_density": 0.66650390625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "c79ce084615dcab1574bbddf0faab3bd7d7923433ffecd0c2aec5b47a0ad1156",
+            "pair_index": 6,
+            "psnr_db": {
+              "degraded": 20.819474247820654,
+              "fp32": 30.17979101405522,
+              "int8": 30.164867193046074
+            },
+            "ssim": {
+              "degraded": 0.2584073316941815,
+              "fp32": 0.7646019702342474,
+              "int8": 0.7589519566348463
+            }
+          },
+          {
+            "case_id": "fixture_pair_007",
+            "clean_sha256": "e3bae775fa515e090f4a0670bb7cb9c0dfe048fbc6fcdd6f67fe8fd5a6c89a5c",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20699,
+            "conv1_nonzero_density": 0.631683349609375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21637,
+            "conv2_nonzero_density": 0.660308837890625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "6ac466e2e2e640cda51c80ddec94d55126a82b20666d99ace2637537de766926",
+            "pair_index": 7,
+            "psnr_db": {
+              "degraded": 20.72511831265029,
+              "fp32": 31.049921928508553,
+              "int8": 31.044283750147507
+            },
+            "ssim": {
+              "degraded": 0.24034243410408845,
+              "fp32": 0.7925176304013083,
+              "int8": 0.7918651975218738
+            }
+          },
+          {
+            "case_id": "fixture_pair_008",
+            "clean_sha256": "9e2c62033bc5038417da102f147206df416c44031f046c5a84a66f219aa8eb44",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20720,
+            "conv1_nonzero_density": 0.63232421875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21418,
+            "conv2_nonzero_density": 0.65362548828125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "319c9e79f2ac0c9d34ca92fd30886edd9e215b0024d9767b4c49bcbc45be60c2",
+            "pair_index": 8,
+            "psnr_db": {
+              "degraded": 21.012642790163113,
+              "fp32": 28.794638292380807,
+              "int8": 28.701559735480664
+            },
+            "ssim": {
+              "degraded": 0.412457226771844,
+              "fp32": 0.798800098478454,
+              "int8": 0.7921297889244906
+            }
+          },
+          {
+            "case_id": "fixture_pair_009",
+            "clean_sha256": "ca4ff651aaf2a2cca876f1160cbdc618c4cec6ae15e56b82d8e05c4debf61f8a",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19615,
+            "conv1_nonzero_density": 0.598602294921875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21921,
+            "conv2_nonzero_density": 0.668975830078125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "0ff9ab96319cdcca0e04cfea6922efd784b37e81ced57668f379746135da3d4c",
+            "pair_index": 9,
+            "psnr_db": {
+              "degraded": 20.211985935158697,
+              "fp32": 30.653983276475536,
+              "int8": 30.660032705316947
+            },
+            "ssim": {
+              "degraded": 0.25121880952782544,
+              "fp32": 0.7804411356376786,
+              "int8": 0.7800596291377373
+            }
+          },
+          {
+            "case_id": "fixture_pair_010",
+            "clean_sha256": "cf4f5906cd36501a944f071263f63a82500661e328234c5c90b38c066ea334f1",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19394,
+            "conv1_nonzero_density": 0.59185791015625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22303,
+            "conv2_nonzero_density": 0.680633544921875,
+            "degraded_array": "noisy",
+            "degraded_sha256": "9adb571d0b9e8136e3d951333637929c9b116dbb2a57b5a9048ba328876855cc",
+            "pair_index": 10,
+            "psnr_db": {
+              "degraded": 20.20903005289874,
+              "fp32": 31.81278695088528,
+              "int8": 31.837319940531312
+            },
+            "ssim": {
+              "degraded": 0.11689236734626889,
+              "fp32": 0.719341627602835,
+              "int8": 0.721267032420422
+            }
+          },
+          {
+            "case_id": "fixture_pair_011",
+            "clean_sha256": "69aeb2605881492451b8308ae8c12f4a51826d8c173c3a9004d70ac515afba65",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20414,
+            "conv1_nonzero_density": 0.62298583984375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21688,
+            "conv2_nonzero_density": 0.661865234375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "7860086085733338b00234d6b32123a464f4fb9c7ad6c8dcb0a77f462f43c744",
+            "pair_index": 11,
+            "psnr_db": {
+              "degraded": 20.658413822708397,
+              "fp32": 31.46775046791546,
+              "int8": 31.451511091362505
+            },
+            "ssim": {
+              "degraded": 0.22185915419152127,
+              "fp32": 0.7610583341650267,
+              "int8": 0.7604683378173978
+            }
+          },
+          {
+            "case_id": "fixture_pair_012",
+            "clean_sha256": "8c21ea648a2c4abfb8bb0f16a361201801741da9f45d3b9bbbf294f5104ac841",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19585,
+            "conv1_nonzero_density": 0.597686767578125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21383,
+            "conv2_nonzero_density": 0.652557373046875,
+            "degraded_array": "noisy",
+            "degraded_sha256": "92e7e4edcfd0270686a10ec73375eb4cfbaa4d0163de2de8c79efa3ae8296363",
+            "pair_index": 12,
+            "psnr_db": {
+              "degraded": 20.41692784233978,
+              "fp32": 25.090321428761946,
+              "int8": 25.09380826124263
+            },
+            "ssim": {
+              "degraded": 0.6269190705314804,
+              "fp32": 0.8072611636655596,
+              "int8": 0.8058437203762842
+            }
+          },
+          {
+            "case_id": "fixture_pair_013",
+            "clean_sha256": "deb4b84b92ed69bdfad9a781ca054689414f8933b85336dd2d965f553e0b1498",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19417,
+            "conv1_nonzero_density": 0.592559814453125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21522,
+            "conv2_nonzero_density": 0.65679931640625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "d3c7460fd1bb42e06d21631235d850995f49286a4216059286b4689b07a4f8a0",
+            "pair_index": 13,
+            "psnr_db": {
+              "degraded": 20.36769780065136,
+              "fp32": 26.686400161005675,
+              "int8": 26.61903006625917
+            },
+            "ssim": {
+              "degraded": 0.6423037591605788,
+              "fp32": 0.8554466986345295,
+              "int8": 0.8527065982768083
+            }
+          },
+          {
+            "case_id": "fixture_pair_014",
+            "clean_sha256": "3a8bef0ee5c279c3ef87d97ad7012afa23b8b3059d692c99bb751dd6f36af253",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 21243,
+            "conv1_nonzero_density": 0.648284912109375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21822,
+            "conv2_nonzero_density": 0.66595458984375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "16baf37c69841c5a9a235d4bd7c4e6e5079c0b26511f21cb2ecabadde435f2fd",
+            "pair_index": 14,
+            "psnr_db": {
+              "degraded": 21.69217498011446,
+              "fp32": 31.27141625760849,
+              "int8": 31.109726594086823
+            },
+            "ssim": {
+              "degraded": 0.2590891833419644,
+              "fp32": 0.7513294078122708,
+              "int8": 0.7441056999756048
+            }
+          },
+          {
+            "case_id": "fixture_pair_015",
+            "clean_sha256": "31afa2ac4a344d52a6cc42f0099e9605c86aba3d1de2d54ef86b5078e7bfca98",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 22420,
+            "conv1_nonzero_density": 0.6842041015625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22429,
+            "conv2_nonzero_density": 0.684478759765625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "2594603043be8424ba6fc0e1a218ea595621ef09ecf71050f0bd1605ff4c3d27",
+            "pair_index": 15,
+            "psnr_db": {
+              "degraded": 21.373762905305753,
+              "fp32": 30.404600944600727,
+              "int8": 30.460223786707246
+            },
+            "ssim": {
+              "degraded": 0.316960599265206,
+              "fp32": 0.79132345433214,
+              "int8": 0.7924693924532895
+            }
+          },
+          {
+            "case_id": "fixture_pair_016",
+            "clean_sha256": "9a54ebf21a18db92aefc2021b7d4a9b35c655838aeba6e2a1cb7cd2715af737e",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19473,
+            "conv1_nonzero_density": 0.594268798828125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21969,
+            "conv2_nonzero_density": 0.670440673828125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "192f0a2d2d7ba54df707e6cdc529fdc44d533361b3fa4e1540a8c6f96e1cd5bb",
+            "pair_index": 16,
+            "psnr_db": {
+              "degraded": 20.144760739456462,
+              "fp32": 30.9513225760792,
+              "int8": 30.980711558758806
+            },
+            "ssim": {
+              "degraded": 0.34989525643412855,
+              "fp32": 0.869783468633467,
+              "int8": 0.8700483299222123
+            }
+          },
+          {
+            "case_id": "fixture_pair_017",
+            "clean_sha256": "bb39971b42a90d996ee207b2c2c858b5128697374a29d15b0266491b09584070",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20522,
+            "conv1_nonzero_density": 0.62628173828125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22600,
+            "conv2_nonzero_density": 0.689697265625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "eb705f380176b27c62067e7dd53455f8fbb8acb4344dee3bf0eb1978e3be7a15",
+            "pair_index": 17,
+            "psnr_db": {
+              "degraded": 20.62107419904067,
+              "fp32": 30.69552585932763,
+              "int8": 30.819509693695903
+            },
+            "ssim": {
+              "degraded": 0.23551740534351207,
+              "fp32": 0.76872712829926,
+              "int8": 0.7703095667800507
+            }
+          },
+          {
+            "case_id": "fixture_pair_018",
+            "clean_sha256": "c570d22e26cfc02f9f900da49fce8f3565cf37b4f45f0fa44c9a91e743f96bcd",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19570,
+            "conv1_nonzero_density": 0.59722900390625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21880,
+            "conv2_nonzero_density": 0.667724609375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "944759e032a20175fd0702915916c70464f07aadaf52960dcc7969c97e31e33a",
+            "pair_index": 18,
+            "psnr_db": {
+              "degraded": 20.26359778295842,
+              "fp32": 31.278842513634263,
+              "int8": 31.264192213350405
+            },
+            "ssim": {
+              "degraded": 0.3328388557047355,
+              "fp32": 0.8541980899563509,
+              "int8": 0.8531722303186492
+            }
+          },
+          {
+            "case_id": "fixture_pair_019",
+            "clean_sha256": "a4b7f0b38d454560584b13f2cf4c71bd50c1ccf98a876c51b5db81a573f763ce",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 22797,
+            "conv1_nonzero_density": 0.695709228515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21741,
+            "conv2_nonzero_density": 0.663482666015625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "7ade70f55e43691554c6b17309bab433107f868087bfad7e69648d4d82decf2e",
+            "pair_index": 19,
+            "psnr_db": {
+              "degraded": 21.07736041601592,
+              "fp32": 30.371061280932494,
+              "int8": 30.299426784659307
+            },
+            "ssim": {
+              "degraded": 0.2766971330247124,
+              "fp32": 0.7519708787875155,
+              "int8": 0.7586790688289785
+            }
+          },
+          {
+            "case_id": "fixture_pair_020",
+            "clean_sha256": "4d444bd7b3911dfa963877c703c4914875c332e18d3d3c34ff06b30ac95f4a2f",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 21235,
+            "conv1_nonzero_density": 0.648040771484375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22230,
+            "conv2_nonzero_density": 0.67840576171875,
+            "degraded_array": "noisy",
+            "degraded_sha256": "a5a2996664ab5ccc16ff06fd90fe1622162d7a4b434894269391e5e3b4b7f0d5",
+            "pair_index": 20,
+            "psnr_db": {
+              "degraded": 20.14931830874179,
+              "fp32": 31.976102466748166,
+              "int8": 32.02820069281997
+            },
+            "ssim": {
+              "degraded": 0.15924067042288512,
+              "fp32": 0.778208941036811,
+              "int8": 0.7825450004782323
+            }
+          },
+          {
+            "case_id": "fixture_pair_021",
+            "clean_sha256": "f1e36a6651e74be10bdd97e6b23168f265a3d4e00303b5e784f4ae7f7d729151",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19591,
+            "conv1_nonzero_density": 0.597869873046875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22192,
+            "conv2_nonzero_density": 0.67724609375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "75e44849ff334b1101ba733797a7f113f24c15ec5836a472d73ecb3950bdc744",
+            "pair_index": 21,
+            "psnr_db": {
+              "degraded": 20.181792871836947,
+              "fp32": 30.30604649112116,
+              "int8": 30.321775590185034
+            },
+            "ssim": {
+              "degraded": 0.25376104183266307,
+              "fp32": 0.7576781612605762,
+              "int8": 0.7588621526441045
+            }
+          },
+          {
+            "case_id": "fixture_pair_022",
+            "clean_sha256": "ed0e4949b8cb772708192194862fa46f0f5d5bb549aab58d005a7f7d2d30ba9e",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19545,
+            "conv1_nonzero_density": 0.596466064453125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22076,
+            "conv2_nonzero_density": 0.6737060546875,
+            "degraded_array": "noisy",
+            "degraded_sha256": "ae2d49b7f86360405c15a95b2ef3d91b9a3c1be6a1997542ee9ba13f73304e6e",
+            "pair_index": 22,
+            "psnr_db": {
+              "degraded": 19.99345323795897,
+              "fp32": 32.09517677290393,
+              "int8": 32.09789529092839
+            },
+            "ssim": {
+              "degraded": 0.09726869142320824,
+              "fp32": 0.7001124959944398,
+              "int8": 0.7003369234611029
+            }
+          },
+          {
+            "case_id": "fixture_pair_023",
+            "clean_sha256": "ed363b44edbf9411ec332b21adffaddbc88e7010cfc9a37ffa09a9a430fbbe64",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20163,
+            "conv1_nonzero_density": 0.615325927734375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22187,
+            "conv2_nonzero_density": 0.677093505859375,
+            "degraded_array": "noisy",
+            "degraded_sha256": "74997da9399cd4b85ae941a290edfb27543ef9c970de628d4955eb9360e004fa",
+            "pair_index": 23,
+            "psnr_db": {
+              "degraded": 20.084982296382318,
+              "fp32": 31.755960965837783,
+              "int8": 31.85445514187748
+            },
+            "ssim": {
+              "degraded": 0.10951891482631702,
+              "fp32": 0.7056162997681523,
+              "int8": 0.7112862006418527
+            }
+          },
+          {
+            "case_id": "fixture_pair_024",
+            "clean_sha256": "2c7381e9a76ca22fd81a59a95c078a8ff450fb20ed5ce09ddf15200d6a4638d6",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20015,
+            "conv1_nonzero_density": 0.610809326171875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21761,
+            "conv2_nonzero_density": 0.664093017578125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "1d1883c33fc2b65549adde5b5ea117a1cc0b9190dc5dea7b2d82863888a2c3d7",
+            "pair_index": 24,
+            "psnr_db": {
+              "degraded": 20.251396489381115,
+              "fp32": 29.76810015067172,
+              "int8": 29.757675620045134
+            },
+            "ssim": {
+              "degraded": 0.4092388693331183,
+              "fp32": 0.821975021108179,
+              "int8": 0.8215444707729491
+            }
+          },
+          {
+            "case_id": "fixture_pair_025",
+            "clean_sha256": "f3570c2386632787ec6035fa7b4972131e623e7176dd6fefe593bab5644b6006",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19917,
+            "conv1_nonzero_density": 0.607818603515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22114,
+            "conv2_nonzero_density": 0.67486572265625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "fa149a809507f6139cf63baadc3698dc62af9893f01a640f066c78fa2b1e6de7",
+            "pair_index": 25,
+            "psnr_db": {
+              "degraded": 20.341340915174165,
+              "fp32": 32.456294837819904,
+              "int8": 32.49320097779599
+            },
+            "ssim": {
+              "degraded": 0.21357564392761688,
+              "fp32": 0.8210780781543318,
+              "int8": 0.8213702518157802
+            }
+          },
+          {
+            "case_id": "fixture_pair_026",
+            "clean_sha256": "bd91429b4c271d2c5aa89407b2638275fc52f9532513bb51b511e5dda593e593",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20493,
+            "conv1_nonzero_density": 0.625396728515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22085,
+            "conv2_nonzero_density": 0.673980712890625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "26ac0e0f275e6eb099fae8dfd40644bdd1a1af13c30e9a1ae1be25853aafac2e",
+            "pair_index": 26,
+            "psnr_db": {
+              "degraded": 20.278908195697042,
+              "fp32": 29.874803361400538,
+              "int8": 29.936922836812997
+            },
+            "ssim": {
+              "degraded": 0.3045770713686692,
+              "fp32": 0.7803835121802039,
+              "int8": 0.783489467593383
+            }
+          },
+          {
+            "case_id": "fixture_pair_027",
+            "clean_sha256": "b896859e2934736d489b9d647a6a2548ef2b0ac12e972188ff934d0df1cbd7b7",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 21572,
+            "conv1_nonzero_density": 0.6583251953125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22160,
+            "conv2_nonzero_density": 0.67626953125,
+            "degraded_array": "noisy",
+            "degraded_sha256": "b3cf5c58ab439830472c67678a8278fd46ab4df1d15625e2a693fcf0cde7efab",
+            "pair_index": 27,
+            "psnr_db": {
+              "degraded": 20.55161175819521,
+              "fp32": 29.843257629508507,
+              "int8": 29.933196021108287
+            },
+            "ssim": {
+              "degraded": 0.3186276993000795,
+              "fp32": 0.7885938293717774,
+              "int8": 0.7919722186707702
+            }
+          },
+          {
+            "case_id": "fixture_pair_028",
+            "clean_sha256": "bc89dbc3a03c571d4d09ce1ed2704a9ae478e74a25b8a64b6a9309a8fc27d0ad",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 20321,
+            "conv1_nonzero_density": 0.620147705078125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 21709,
+            "conv2_nonzero_density": 0.662506103515625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "52732770349183d6ee10a9aea31ccee0bf47d1de868800d0496ff0948ef0060a",
+            "pair_index": 28,
+            "psnr_db": {
+              "degraded": 20.6071300507841,
+              "fp32": 31.405530111860543,
+              "int8": 31.349649452663513
+            },
+            "ssim": {
+              "degraded": 0.23062958352086135,
+              "fp32": 0.8021213479653937,
+              "int8": 0.7967393628211278
+            }
+          },
+          {
+            "case_id": "fixture_pair_029",
+            "clean_sha256": "aed5671930d4a2ddcbe8d402b0ecd505b2d1dcf998c1859fd301570e42fbacf7",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 19443,
+            "conv1_nonzero_density": 0.593353271484375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 22077,
+            "conv2_nonzero_density": 0.673736572265625,
+            "degraded_array": "noisy",
+            "degraded_sha256": "9da47a0e1956030edb913111f91e4c2ea6aaee49464d4ddd7e2e571a8752da18",
+            "pair_index": 29,
+            "psnr_db": {
+              "degraded": 20.24555022758375,
+              "fp32": 30.452125431319995,
+              "int8": 30.46711815771896
+            },
+            "ssim": {
+              "degraded": 0.2947915575168033,
+              "fp32": 0.8003744072463141,
+              "int8": 0.8006898232231222
+            }
+          }
+        ],
+        "role": "denoise",
+        "thresholds": {
+          "fp32_int8_abs_psnr_gap_maximum_db": 0.5,
+          "int8_psnr_gain_minimum_db": 2.5,
+          "minimum_pairs": 20,
+          "per_image_conv1_density_strictly_greater_than": 0.1,
+          "per_image_conv2_density_strictly_greater_than": 0.1
+        },
+        "worst_cases": {
+          "degraded": {
+            "case_id": "fixture_pair_001",
+            "psnr_db": 19.94419772910411
+          },
+          "fp32": {
+            "case_id": "fixture_pair_012",
+            "psnr_db": 25.090321428761946
+          },
+          "int8": {
+            "case_id": "fixture_pair_012",
+            "psnr_db": 25.09380826124263
+          }
+        }
+      },
+      "mode1_deblur": {
+        "checks": {
+          "all_conv1_densities": true,
+          "all_conv2_densities": true,
+          "fp32_int8_abs_psnr_gap": true,
+          "int8_psnr_gain": true,
+          "pair_count": true
+        },
+        "fp32_int8_abs_psnr_gap_db": 0.04389153459607087,
+        "hidden_activation_minima": {
+          "conv1": {
+            "minimum_case_id": "fixture_pair_017",
+            "minimum_density": 0.70867919921875,
+            "minimum_nonzero_count": 23222,
+            "required_strictly_greater_than": 0.1
+          },
+          "conv2": {
+            "minimum_case_id": "fixture_pair_022",
+            "minimum_density": 0.50799560546875,
+            "minimum_nonzero_count": 16646,
+            "required_strictly_greater_than": 0.1
+          }
+        },
+        "input_array": "blur",
+        "int8_psnr_gain_over_degraded_db": 2.2142688087505107,
+        "mean": {
+          "degraded": {
+            "psnr_db": 38.222371879915244,
+            "ssim": 0.9622182051879337
+          },
+          "fp32": {
+            "psnr_db": 40.39274915406968,
+            "ssim": 0.977473352661166
+          },
+          "int8": {
+            "psnr_db": 40.436640688665754,
+            "ssim": 0.9770267815240826
+          }
+        },
+        "mode": 1,
+        "pair_count": 30,
+        "passed": true,
+        "per_image": [
+          {
+            "case_id": "fixture_pair_000",
+            "clean_sha256": "8c3f460053fbd460e4b03e6fe14647398e46a73fe96e64bd8367f85dd403cac6",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25748,
+            "conv1_nonzero_density": 0.7857666015625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19330,
+            "conv2_nonzero_density": 0.58990478515625,
+            "degraded_array": "blur",
+            "degraded_sha256": "b67dabdb826b5bb53be662c015c892bdaee22d5ee0d01f38f34552af242c653f",
+            "pair_index": 0,
+            "psnr_db": {
+              "degraded": 31.594062775794743,
+              "fp32": 34.5262855325378,
+              "int8": 34.51569246721464
+            },
+            "ssim": {
+              "degraded": 0.9343228898367912,
+              "fp32": 0.9606013814115917,
+              "int8": 0.9600191422010663
+            }
+          },
+          {
+            "case_id": "fixture_pair_001",
+            "clean_sha256": "7db513233553b17591bcfbbc93390cb356b28a650f265168a577ce92ee88b85d",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24897,
+            "conv1_nonzero_density": 0.759796142578125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17260,
+            "conv2_nonzero_density": 0.5267333984375,
+            "degraded_array": "blur",
+            "degraded_sha256": "f79408e1382703591f580619326971b7d7fd661362dc4de37d71cebfd5c96000",
+            "pair_index": 1,
+            "psnr_db": {
+              "degraded": 44.02888224650671,
+              "fp32": 45.1702261474272,
+              "int8": 45.62236449807055
+            },
+            "ssim": {
+              "degraded": 0.9814324135121201,
+              "fp32": 0.9879471298815777,
+              "int8": 0.9859972034728679
+            }
+          },
+          {
+            "case_id": "fixture_pair_002",
+            "clean_sha256": "25e5083bcc0ef5a1dc8f2df02719c6784ac203b69c4bad563af850190dd81a65",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 28181,
+            "conv1_nonzero_density": 0.860015869140625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19028,
+            "conv2_nonzero_density": 0.5806884765625,
+            "degraded_array": "blur",
+            "degraded_sha256": "33f154bbb7c69997cdd8f767458c1c5214859f3c99c8876e221045f62128f076",
+            "pair_index": 2,
+            "psnr_db": {
+              "degraded": 38.67319993692682,
+              "fp32": 41.33974226907456,
+              "int8": 41.42297445532443
+            },
+            "ssim": {
+              "degraded": 0.9807799654102414,
+              "fp32": 0.9624022235560904,
+              "int8": 0.9863692703450831
+            }
+          },
+          {
+            "case_id": "fixture_pair_003",
+            "clean_sha256": "09466c67f5c93fd9dc7969176a0e85b34ced5d34100e14eba4b5468032c8e126",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25769,
+            "conv1_nonzero_density": 0.786407470703125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18121,
+            "conv2_nonzero_density": 0.553009033203125,
+            "degraded_array": "blur",
+            "degraded_sha256": "0df10bd002e49994d558dfde70db4c02cc32dd8e4bcd588bbb6368761a4ff266",
+            "pair_index": 3,
+            "psnr_db": {
+              "degraded": 32.97222033861654,
+              "fp32": 37.029263659581986,
+              "int8": 37.02789936064871
+            },
+            "ssim": {
+              "degraded": 0.9527096578315402,
+              "fp32": 0.9814504591507736,
+              "int8": 0.9806183931965022
+            }
+          },
+          {
+            "case_id": "fixture_pair_004",
+            "clean_sha256": "ca71daaf850a3ba6c6db5ea70b847470b79417c2623ef3a6fee3ee460f1fca86",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 28165,
+            "conv1_nonzero_density": 0.859527587890625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19968,
+            "conv2_nonzero_density": 0.609375,
+            "degraded_array": "blur",
+            "degraded_sha256": "566a116f8f8e03d44fe342f7b94c8aa10b2f35c5ede777a4860f3c8a2b9a4d41",
+            "pair_index": 4,
+            "psnr_db": {
+              "degraded": 60.69414451642562,
+              "fp32": 47.89036159001683,
+              "int8": 48.93450757423135
+            },
+            "ssim": {
+              "degraded": 0.9989883198054046,
+              "fp32": 0.9840446242060917,
+              "int8": 0.98864054383911
+            }
+          },
+          {
+            "case_id": "fixture_pair_005",
+            "clean_sha256": "28f035ae3da46b12f84bea0f1c58059d5d1b139bd9063f58c682e3c45890be17",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 26879,
+            "conv1_nonzero_density": 0.820281982421875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19170,
+            "conv2_nonzero_density": 0.58502197265625,
+            "degraded_array": "blur",
+            "degraded_sha256": "8c816a46a65508fba779339dbff5ccdaadc08fc80e215ffd35ec560c31d986e5",
+            "pair_index": 5,
+            "psnr_db": {
+              "degraded": 31.945802796772263,
+              "fp32": 36.68738289003848,
+              "int8": 36.54801816452153
+            },
+            "ssim": {
+              "degraded": 0.9305437438841384,
+              "fp32": 0.9615623131680908,
+              "int8": 0.9594152435260529
+            }
+          },
+          {
+            "case_id": "fixture_pair_006",
+            "clean_sha256": "6df30203854e783a1da86d35c4a1ecba66de2d14d00a3e9bc44ab6b16b7dca5a",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 27880,
+            "conv1_nonzero_density": 0.850830078125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19468,
+            "conv2_nonzero_density": 0.5941162109375,
+            "degraded_array": "blur",
+            "degraded_sha256": "c7e51014cadf9e05cc93215e5af19829b1542590baf914a36a45473acfb2f6d6",
+            "pair_index": 6,
+            "psnr_db": {
+              "degraded": 36.045101616551335,
+              "fp32": 39.715686575905266,
+              "int8": 39.76177953526799
+            },
+            "ssim": {
+              "degraded": 0.9715979767949818,
+              "fp32": 0.97928084949367,
+              "int8": 0.9776198710755775
+            }
+          },
+          {
+            "case_id": "fixture_pair_007",
+            "clean_sha256": "e3bae775fa515e090f4a0670bb7cb9c0dfe048fbc6fcdd6f67fe8fd5a6c89a5c",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 29242,
+            "conv1_nonzero_density": 0.89239501953125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18819,
+            "conv2_nonzero_density": 0.574310302734375,
+            "degraded_array": "blur",
+            "degraded_sha256": "c5f376003435b5f7cba3ddd755c106bcdc011575a27c7649633b1619978f3150",
+            "pair_index": 7,
+            "psnr_db": {
+              "degraded": 33.09650126270632,
+              "fp32": 36.64038436679334,
+              "int8": 36.58856454760396
+            },
+            "ssim": {
+              "degraded": 0.9580740661441892,
+              "fp32": 0.9701249232080524,
+              "int8": 0.9683159087833033
+            }
+          },
+          {
+            "case_id": "fixture_pair_008",
+            "clean_sha256": "9e2c62033bc5038417da102f147206df416c44031f046c5a84a66f219aa8eb44",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 28652,
+            "conv1_nonzero_density": 0.8743896484375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18100,
+            "conv2_nonzero_density": 0.5523681640625,
+            "degraded_array": "blur",
+            "degraded_sha256": "89b9f41fbe3799283735480590733fbeb8bb1be8576b2a9ca265592a18b4381a",
+            "pair_index": 8,
+            "psnr_db": {
+              "degraded": 35.07782534080493,
+              "fp32": 38.9708199040917,
+              "int8": 38.930809225779214
+            },
+            "ssim": {
+              "degraded": 0.9656158917284967,
+              "fp32": 0.9845919950521034,
+              "int8": 0.9837388591023164
+            }
+          },
+          {
+            "case_id": "fixture_pair_009",
+            "clean_sha256": "ca4ff651aaf2a2cca876f1160cbdc618c4cec6ae15e56b82d8e05c4debf61f8a",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25899,
+            "conv1_nonzero_density": 0.790374755859375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17028,
+            "conv2_nonzero_density": 0.5196533203125,
+            "degraded_array": "blur",
+            "degraded_sha256": "8c52f22ded95501794a5967eed02cec19d4cccdcc1b1851950303df523954c10",
+            "pair_index": 9,
+            "psnr_db": {
+              "degraded": 36.261480170055655,
+              "fp32": 40.619766512757764,
+              "int8": 40.60064656009533
+            },
+            "ssim": {
+              "degraded": 0.9623424935277688,
+              "fp32": 0.9829511822462086,
+              "int8": 0.9813378858770903
+            }
+          },
+          {
+            "case_id": "fixture_pair_010",
+            "clean_sha256": "cf4f5906cd36501a944f071263f63a82500661e328234c5c90b38c066ea334f1",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24569,
+            "conv1_nonzero_density": 0.749786376953125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 16668,
+            "conv2_nonzero_density": 0.5086669921875,
+            "degraded_array": "blur",
+            "degraded_sha256": "a43e75a6bae34e4253de0e4fc87367e9eba4ea6c80b631c257ec9835199836af",
+            "pair_index": 10,
+            "psnr_db": {
+              "degraded": 43.85986529873948,
+              "fp32": 44.87337105995266,
+              "int8": 45.01212727575567
+            },
+            "ssim": {
+              "degraded": 0.9861037810482733,
+              "fp32": 0.9858972685503264,
+              "int8": 0.9833572131077121
+            }
+          },
+          {
+            "case_id": "fixture_pair_011",
+            "clean_sha256": "69aeb2605881492451b8308ae8c12f4a51826d8c173c3a9004d70ac515afba65",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25135,
+            "conv1_nonzero_density": 0.767059326171875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 20077,
+            "conv2_nonzero_density": 0.612701416015625,
+            "degraded_array": "blur",
+            "degraded_sha256": "9cc602b950b1b4de0718819dfad7413e1efc3ec93804b199eed522eccca51a24",
+            "pair_index": 11,
+            "psnr_db": {
+              "degraded": 34.96394525695901,
+              "fp32": 39.40812791360001,
+              "int8": 39.33966553465013
+            },
+            "ssim": {
+              "degraded": 0.9754507059009404,
+              "fp32": 0.979422629015409,
+              "int8": 0.9764945110038162
+            }
+          },
+          {
+            "case_id": "fixture_pair_012",
+            "clean_sha256": "8c21ea648a2c4abfb8bb0f16a361201801741da9f45d3b9bbbf294f5104ac841",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24333,
+            "conv1_nonzero_density": 0.742584228515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17758,
+            "conv2_nonzero_density": 0.54193115234375,
+            "degraded_array": "blur",
+            "degraded_sha256": "1cec04ea8bae3a4f3afe8f2ef8c0c6c1f6274dd06a807fa65373c3553dae05ab",
+            "pair_index": 12,
+            "psnr_db": {
+              "degraded": 22.760077974998993,
+              "fp32": 26.161202889293975,
+              "int8": 26.12171644246143
+            },
+            "ssim": {
+              "degraded": 0.8036221574831481,
+              "fp32": 0.9153683829508021,
+              "int8": 0.9141993070115026
+            }
+          },
+          {
+            "case_id": "fixture_pair_013",
+            "clean_sha256": "deb4b84b92ed69bdfad9a781ca054689414f8933b85336dd2d965f553e0b1498",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25991,
+            "conv1_nonzero_density": 0.793182373046875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17074,
+            "conv2_nonzero_density": 0.52105712890625,
+            "degraded_array": "blur",
+            "degraded_sha256": "dc9625b72850f3251fd598222b73dfdd73f1feaba1fd97d380e827ac77eb266d",
+            "pair_index": 13,
+            "psnr_db": {
+              "degraded": 29.7778932292098,
+              "fp32": 35.50514993783235,
+              "int8": 35.42870237804446
+            },
+            "ssim": {
+              "degraded": 0.9343670171925936,
+              "fp32": 0.9854948674305204,
+              "int8": 0.9854466887650122
+            }
+          },
+          {
+            "case_id": "fixture_pair_014",
+            "clean_sha256": "3a8bef0ee5c279c3ef87d97ad7012afa23b8b3059d692c99bb751dd6f36af253",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 27857,
+            "conv1_nonzero_density": 0.850128173828125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18974,
+            "conv2_nonzero_density": 0.57904052734375,
+            "degraded_array": "blur",
+            "degraded_sha256": "db6301479cddd95340c6cfcba45c3bd747d0f062660b950a7ae7a8b947786587",
+            "pair_index": 14,
+            "psnr_db": {
+              "degraded": 37.1624669539718,
+              "fp32": 40.469701271525395,
+              "int8": 40.59166811985239
+            },
+            "ssim": {
+              "degraded": 0.9460225126434642,
+              "fp32": 0.9652732967654347,
+              "int8": 0.9646073296313998
+            }
+          },
+          {
+            "case_id": "fixture_pair_015",
+            "clean_sha256": "31afa2ac4a344d52a6cc42f0099e9605c86aba3d1de2d54ef86b5078e7bfca98",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24589,
+            "conv1_nonzero_density": 0.750396728515625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19689,
+            "conv2_nonzero_density": 0.600860595703125,
+            "degraded_array": "blur",
+            "degraded_sha256": "9d6697c573a66d9ff409c87e94e12077e75916a05623833fc2b4cb71ebd5f977",
+            "pair_index": 15,
+            "psnr_db": {
+              "degraded": 32.591493573041845,
+              "fp32": 36.8281030787887,
+              "int8": 36.88804811148864
+            },
+            "ssim": {
+              "degraded": 0.9508231851097516,
+              "fp32": 0.9706005850819979,
+              "int8": 0.9708360165345171
+            }
+          },
+          {
+            "case_id": "fixture_pair_016",
+            "clean_sha256": "9a54ebf21a18db92aefc2021b7d4a9b35c655838aeba6e2a1cb7cd2715af737e",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25307,
+            "conv1_nonzero_density": 0.772308349609375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 16995,
+            "conv2_nonzero_density": 0.518646240234375,
+            "degraded_array": "blur",
+            "degraded_sha256": "cc4ebfe90092e60322a231098f4d259dcafc693603a5d2f328737f486a355d71",
+            "pair_index": 16,
+            "psnr_db": {
+              "degraded": 41.89432382803564,
+              "fp32": 44.83372106702547,
+              "int8": 44.71970565582283
+            },
+            "ssim": {
+              "degraded": 0.9891675003033608,
+              "fp32": 0.9945717687421172,
+              "int8": 0.9937596257843659
+            }
+          },
+          {
+            "case_id": "fixture_pair_017",
+            "clean_sha256": "bb39971b42a90d996ee207b2c2c858b5128697374a29d15b0266491b09584070",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 23222,
+            "conv1_nonzero_density": 0.70867919921875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19169,
+            "conv2_nonzero_density": 0.584991455078125,
+            "degraded_array": "blur",
+            "degraded_sha256": "30299ce7619a3b087dba3d28c2f62c22fda3230cb9dcfd8766aec87e6e4fef3e",
+            "pair_index": 17,
+            "psnr_db": {
+              "degraded": 41.12565086596639,
+              "fp32": 43.01956641931028,
+              "int8": 43.45644247663324
+            },
+            "ssim": {
+              "degraded": 0.9858383069367417,
+              "fp32": 0.9849923082428668,
+              "int8": 0.9830008269645749
+            }
+          },
+          {
+            "case_id": "fixture_pair_018",
+            "clean_sha256": "c570d22e26cfc02f9f900da49fce8f3565cf37b4f45f0fa44c9a91e743f96bcd",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25164,
+            "conv1_nonzero_density": 0.7679443359375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 16687,
+            "conv2_nonzero_density": 0.509246826171875,
+            "degraded_array": "blur",
+            "degraded_sha256": "88d14a31ff53a98d803e23be125d04e46c9d8211736cf75fe45e94b7ef80ad5a",
+            "pair_index": 18,
+            "psnr_db": {
+              "degraded": 41.791387316639934,
+              "fp32": 44.94167299188028,
+              "int8": 44.55977800861048
+            },
+            "ssim": {
+              "degraded": 0.9901801687328265,
+              "fp32": 0.9933393277318397,
+              "int8": 0.9923125944101908
+            }
+          },
+          {
+            "case_id": "fixture_pair_019",
+            "clean_sha256": "a4b7f0b38d454560584b13f2cf4c71bd50c1ccf98a876c51b5db81a573f763ce",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24523,
+            "conv1_nonzero_density": 0.748382568359375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 19808,
+            "conv2_nonzero_density": 0.6044921875,
+            "degraded_array": "blur",
+            "degraded_sha256": "e775ce777e2d03832cbf83cdab64bb8112d4e8ad1f2e0dbfea172763ad6d39c1",
+            "pair_index": 19,
+            "psnr_db": {
+              "degraded": 33.41726326466282,
+              "fp32": 36.756789433572834,
+              "int8": 36.60703916876918
+            },
+            "ssim": {
+              "degraded": 0.9614679359084055,
+              "fp32": 0.9738028931730064,
+              "int8": 0.9728851539521475
+            }
+          },
+          {
+            "case_id": "fixture_pair_020",
+            "clean_sha256": "4d444bd7b3911dfa963877c703c4914875c332e18d3d3c34ff06b30ac95f4a2f",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24445,
+            "conv1_nonzero_density": 0.746002197265625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 20215,
+            "conv2_nonzero_density": 0.616912841796875,
+            "degraded_array": "blur",
+            "degraded_sha256": "b30b09bbb6221650d3809c95d706c69394860e3aad53812801f59593c1545f78",
+            "pair_index": 20,
+            "psnr_db": {
+              "degraded": 43.502949817818326,
+              "fp32": 43.91295740244428,
+              "int8": 44.177778622984086
+            },
+            "ssim": {
+              "degraded": 0.9843232299991527,
+              "fp32": 0.9842978379638325,
+              "int8": 0.9816018699536342
+            }
+          },
+          {
+            "case_id": "fixture_pair_021",
+            "clean_sha256": "f1e36a6651e74be10bdd97e6b23168f265a3d4e00303b5e784f4ae7f7d729151",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25475,
+            "conv1_nonzero_density": 0.777435302734375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18349,
+            "conv2_nonzero_density": 0.559967041015625,
+            "degraded_array": "blur",
+            "degraded_sha256": "409aa278c29b11dd98848a2373a3b014ef8923d1d0754305b0e5f263b68eb3f3",
+            "pair_index": 21,
+            "psnr_db": {
+              "degraded": 37.63353319094002,
+              "fp32": 40.92150151489215,
+              "int8": 41.02291378751644
+            },
+            "ssim": {
+              "degraded": 0.9515159139013244,
+              "fp32": 0.9804871994683088,
+              "int8": 0.9787513850146495
+            }
+          },
+          {
+            "case_id": "fixture_pair_022",
+            "clean_sha256": "ed0e4949b8cb772708192194862fa46f0f5d5bb549aab58d005a7f7d2d30ba9e",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24491,
+            "conv1_nonzero_density": 0.747406005859375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 16646,
+            "conv2_nonzero_density": 0.50799560546875,
+            "degraded_array": "blur",
+            "degraded_sha256": "8cec66bddf27ecdfa91a62212c7f05d7dc1f8290c5b4a7d6b2a3ee09e4e557fc",
+            "pair_index": 22,
+            "psnr_db": {
+              "degraded": 48.748451013463566,
+              "fp32": 47.309357566096885,
+              "int8": 46.66528416437711
+            },
+            "ssim": {
+              "degraded": 0.9886609473916582,
+              "fp32": 0.9864837505918046,
+              "int8": 0.9834086019231699
+            }
+          },
+          {
+            "case_id": "fixture_pair_023",
+            "clean_sha256": "ed363b44edbf9411ec332b21adffaddbc88e7010cfc9a37ffa09a9a430fbbe64",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24513,
+            "conv1_nonzero_density": 0.748077392578125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 20457,
+            "conv2_nonzero_density": 0.624298095703125,
+            "degraded_array": "blur",
+            "degraded_sha256": "e7bf8851769d7b7d7ac0cd74a18416c5abbf78b57518a3b3a0bbbdd3f7f70222",
+            "pair_index": 23,
+            "psnr_db": {
+              "degraded": 48.188439996564,
+              "fp32": 45.53186759972039,
+              "int8": 45.82394498301116
+            },
+            "ssim": {
+              "degraded": 0.9896440213793781,
+              "fp32": 0.9844298668704472,
+              "int8": 0.9804869837251066
+            }
+          },
+          {
+            "case_id": "fixture_pair_024",
+            "clean_sha256": "2c7381e9a76ca22fd81a59a95c078a8ff450fb20ed5ce09ddf15200d6a4638d6",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25429,
+            "conv1_nonzero_density": 0.776031494140625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18628,
+            "conv2_nonzero_density": 0.5684814453125,
+            "degraded_array": "blur",
+            "degraded_sha256": "8cebfe788fe5c04398acfbe73b1f5171efa4ce6f897a4533559a9798f8a7fa4d",
+            "pair_index": 24,
+            "psnr_db": {
+              "degraded": 34.05721826512492,
+              "fp32": 37.38244620065746,
+              "int8": 37.349784155895065
+            },
+            "ssim": {
+              "degraded": 0.9411179281207938,
+              "fp32": 0.9737733437757095,
+              "int8": 0.9727589227003811
+            }
+          },
+          {
+            "case_id": "fixture_pair_025",
+            "clean_sha256": "f3570c2386632787ec6035fa7b4972131e623e7176dd6fefe593bab5644b6006",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 27045,
+            "conv1_nonzero_density": 0.825347900390625,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17885,
+            "conv2_nonzero_density": 0.545806884765625,
+            "degraded_array": "blur",
+            "degraded_sha256": "a2a97c138050bb8f3f59822a4d535e8348ad244c967536d8ea2fed5ee8bc2032",
+            "pair_index": 25,
+            "psnr_db": {
+              "degraded": 46.31649924144866,
+              "fp32": 45.20968884890672,
+              "int8": 45.34851641130197
+            },
+            "ssim": {
+              "degraded": 0.9915682283119898,
+              "fp32": 0.9897287627322664,
+              "int8": 0.9880362539965439
+            }
+          },
+          {
+            "case_id": "fixture_pair_026",
+            "clean_sha256": "bd91429b4c271d2c5aa89407b2638275fc52f9532513bb51b511e5dda593e593",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 25094,
+            "conv1_nonzero_density": 0.76580810546875,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18998,
+            "conv2_nonzero_density": 0.57977294921875,
+            "degraded_array": "blur",
+            "degraded_sha256": "35fec0aca8e4b3f631e561a69080a5a5d17ac9269b1513fe57a16c87829e3280",
+            "pair_index": 26,
+            "psnr_db": {
+              "degraded": 37.43024447158326,
+              "fp32": 41.131603287256326,
+              "int8": 41.13792386183164
+            },
+            "ssim": {
+              "degraded": 0.9678609862774221,
+              "fp32": 0.9849769721231867,
+              "int8": 0.9833836251469468
+            }
+          },
+          {
+            "case_id": "fixture_pair_027",
+            "clean_sha256": "b896859e2934736d489b9d647a6a2548ef2b0ac12e972188ff934d0df1cbd7b7",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 26028,
+            "conv1_nonzero_density": 0.7943115234375,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 18889,
+            "conv2_nonzero_density": 0.576446533203125,
+            "degraded_array": "blur",
+            "degraded_sha256": "8eea6ff2e75a3e4e32ebec504b5fc0087a1cdc3e2764d5d80aff0fea520b64f9",
+            "pair_index": 27,
+            "psnr_db": {
+              "degraded": 33.429134385987645,
+              "fp32": 36.334890227005445,
+              "int8": 36.26258340284883
+            },
+            "ssim": {
+              "degraded": 0.955639387655145,
+              "fp32": 0.9683895174203091,
+              "int8": 0.9666945845435135
+            }
+          },
+          {
+            "case_id": "fixture_pair_028",
+            "clean_sha256": "bc89dbc3a03c571d4d09ce1ed2704a9ae478e74a25b8a64b6a9309a8fc27d0ad",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 27977,
+            "conv1_nonzero_density": 0.853790283203125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17432,
+            "conv2_nonzero_density": 0.531982421875,
+            "degraded_array": "blur",
+            "degraded_sha256": "8fcc85d2c4d5a1fb76a462f7c2ad64a9683797b0823dc78759fcddd71e6644d6",
+            "pair_index": 28,
+            "psnr_db": {
+              "degraded": 42.2722323659155,
+              "fp32": 43.616368680865406,
+              "int8": 43.50331512419184
+            },
+            "ssim": {
+              "degraded": 0.9801046997139793,
+              "fp32": 0.9864512964822012,
+              "int8": 0.9861915534837753
+            }
+          },
+          {
+            "case_id": "fixture_pair_029",
+            "clean_sha256": "aed5671930d4a2ddcbe8d402b0ecd505b2d1dcf998c1859fd301570e42fbacf7",
+            "conv1_element_count": 32768,
+            "conv1_nonzero_count": 24618,
+            "conv1_nonzero_density": 0.75128173828125,
+            "conv2_element_count": 32768,
+            "conv2_nonzero_count": 17138,
+            "conv2_nonzero_density": 0.52301025390625,
+            "degraded_array": "blur",
+            "degraded_sha256": "1e214d1acc2e4c5637a817d5c78671c15182937041f2f214d0dbb6a511f5458b",
+            "pair_index": 29,
+            "psnr_db": {
+              "degraded": 35.35886508522487,
+              "fp32": 39.04446778323864,
+              "int8": 39.12902658516827
+            },
+            "ssim": {
+              "degraded": 0.9566601231519848,
+              "fp32": 0.98146162334835,
+              "int8": 0.9805180766505459
+            }
+          }
+        ],
+        "role": "deblur",
+        "thresholds": {
+          "fp32_int8_abs_psnr_gap_maximum_db": 0.5,
+          "int8_psnr_gain_minimum_db": 1.0,
+          "minimum_pairs": 20,
+          "per_image_conv1_density_strictly_greater_than": 0.1,
+          "per_image_conv2_density_strictly_greater_than": 0.1
+        },
+        "worst_cases": {
+          "degraded": {
+            "case_id": "fixture_pair_012",
+            "psnr_db": 22.760077974998993
+          },
+          "fp32": {
+            "case_id": "fixture_pair_012",
+            "psnr_db": 26.161202889293975
+          },
+          "int8": {
+            "case_id": "fixture_pair_012",
+            "psnr_db": 26.12171644246143
+          }
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "checkpoint_identity": {
+      "mode0_denoise": {
+        "filename": "mode0_denoise.pt",
+        "quantized_bank_files_matched": 12,
+        "role": "denoise",
+        "sha256": "8459fcc279f1682b07d2f165422c5fa1a9c8cbaa1db847ab965830ebc1eb308f",
+        "verified_bank_sha256": {
+          "mode0_denoise_b1.hex": "3d48c792828a344d50c3b300c24fc426cfe78ae82d32b493411021ccc8860f75",
+          "mode0_denoise_b1.mem": "3d48c792828a344d50c3b300c24fc426cfe78ae82d32b493411021ccc8860f75",
+          "mode0_denoise_b2.hex": "ce22515c947a265cc45b1416aaf3958a281bbe134bdbab1cdb9d9f1740ce901c",
+          "mode0_denoise_b2.mem": "ce22515c947a265cc45b1416aaf3958a281bbe134bdbab1cdb9d9f1740ce901c",
+          "mode0_denoise_b3.hex": "7adc791c09dcd50aa8580f7d90cb537f68125a31a2921bfd2b01da97105b21fb",
+          "mode0_denoise_b3.mem": "7adc791c09dcd50aa8580f7d90cb537f68125a31a2921bfd2b01da97105b21fb",
+          "mode0_denoise_w1.hex": "fac3f6c2c9059e44557f0ed0cd3dffee5b3c203e281b781a4d3a5deb76618115",
+          "mode0_denoise_w1.mem": "fac3f6c2c9059e44557f0ed0cd3dffee5b3c203e281b781a4d3a5deb76618115",
+          "mode0_denoise_w2.hex": "16efd6644ba6b593744331315fc03ce3244f004d3aac578c2c9fe9e7e280ba68",
+          "mode0_denoise_w2.mem": "16efd6644ba6b593744331315fc03ce3244f004d3aac578c2c9fe9e7e280ba68",
+          "mode0_denoise_w3.hex": "6bfbce2c5990106972053b5ba861801ffcb3afa053dfb87796c465fdfc7048d0",
+          "mode0_denoise_w3.mem": "6bfbce2c5990106972053b5ba861801ffcb3afa053dfb87796c465fdfc7048d0"
+        }
+      },
+      "mode1_deblur": {
+        "filename": "mode1_deblur.pt",
+        "quantized_bank_files_matched": 12,
+        "role": "deblur",
+        "sha256": "709792225b707c8bde22737f3ba027aa52a27736b0f57bbfc5e9e72901c38b49",
+        "verified_bank_sha256": {
+          "mode1_deblur_b1.hex": "bde977b3989ab36a613c86125a4fc2525fc3745e7899c37ea17d646199b9e620",
+          "mode1_deblur_b1.mem": "bde977b3989ab36a613c86125a4fc2525fc3745e7899c37ea17d646199b9e620",
+          "mode1_deblur_b2.hex": "ea0ed464d343785da9f86bf5b8af65a5645f44e98737faad8b75ae2e24cea987",
+          "mode1_deblur_b2.mem": "ea0ed464d343785da9f86bf5b8af65a5645f44e98737faad8b75ae2e24cea987",
+          "mode1_deblur_b3.hex": "39b0e79d829e54e1d604c7183655207989296bfffc46f16edec6ae82e5601939",
+          "mode1_deblur_b3.mem": "39b0e79d829e54e1d604c7183655207989296bfffc46f16edec6ae82e5601939",
+          "mode1_deblur_w1.hex": "cea3976a06901c36be81738d23ab101080d81d87651b2c20cba66de76b29dbc1",
+          "mode1_deblur_w1.mem": "cea3976a06901c36be81738d23ab101080d81d87651b2c20cba66de76b29dbc1",
+          "mode1_deblur_w2.hex": "09a7e0d283c28885cdac603ec37d0cd79242257d0acb38b50b3a9aeaea4b80a1",
+          "mode1_deblur_w2.mem": "09a7e0d283c28885cdac603ec37d0cd79242257d0acb38b50b3a9aeaea4b80a1",
+          "mode1_deblur_w3.hex": "3104d86b41acba8584e1e4a060e1213eac789255007393108854c1d1dae4ea82",
+          "mode1_deblur_w3.mem": "3104d86b41acba8584e1e4a060e1213eac789255007393108854c1d1dae4ea82"
+        }
+      }
+    },
+    "device": "cpu",
+    "fake_quantization": "disabled; FP32 uses the same final QAT checkpoint weights",
+    "input_contract": "same source uint8 degraded bytes for FP32 and integer inference; no contrast rescaling",
+    "metric_contract": "paired clean uint8 target, PSNR and SSIM with data_range=255; per-mode unweighted image mean",
+    "paired_fixture": {
+      "arrays": {
+        "blur": {
+          "dtype": "uint8",
+          "shape": [
+            30,
+            64,
+            64
+          ]
+        },
+        "clean": {
+          "dtype": "uint8",
+          "shape": [
+            30,
+            64,
+            64
+          ]
+        },
+        "noisy": {
+          "dtype": "uint8",
+          "shape": [
+            30,
+            64,
+            64
+          ]
+        }
+      },
+      "filename": "heldout_test_set.npz",
+      "pair_count_per_mode": 30,
+      "provenance": {
+        "crop_method": "notebook extract_gray_crops sampled random valid top-left crop coordinates with numpy.default_rng(seed=999); inputs smaller than the crop were conditionally resized to at least 64x64 before cropping",
+        "crop_seed": 999,
+        "dataset": "Flowers102 grayscale 64x64 patches",
+        "evaluator_input_use": "consume each provided 64x64 uint8 degraded/clean pair unchanged; no crop, resize, or source-ID mapping is applied",
+        "independence_claim": "No independent source-ID or split reconstruction is claimed.",
+        "mode0_degradation": "Gaussian noise sigma=25, NumPy default_rng seed 202; pairs are supplied byte arrays",
+        "mode1_degradation": "notebook 5x5 25-degree motion/Gaussian blend with reflect padding; pairs are supplied byte arrays",
+        "notebook": "sw/train_colab_dual_mode.ipynb",
+        "per_sample_source_ids_available": false,
+        "resize_branch_per_sample_known": false,
+        "source_split": "Flowers102 split='val' as declared by the notebook; per-sample IDs are absent from the supplied fixture"
+      },
+      "sha256": "9c88c1b4fdb07f97f37b4e40c68302a5a86ba896cfaaa09eb298158fe3b67af0"
+    },
+    "quant_params": {
+      "channels": [
+        1,
+        8,
+        8,
+        1
+      ],
+      "dataset": "Flowers102_grayscale_64x64",
+      "img_size": 64,
+      "input_offset": -128,
+      "kernel_size": 3,
+      "padding": "same_zero_pad_1",
+      "residual_skip_conv3": true,
+      "rounding": "round_half_up_add_64_rshift_7",
+      "shift": 7
+    },
+    "quant_params_sha256": "4e7d3123fae071d2ed30e4810747f679a297f6d6e42aba07fa5ffe0f4f6882c9",
+    "torch_threads": 1
+  },
+  "golden_exports": {
+    "128x128_stress_case_count": 6,
+    "64x64_representative_pair_per_mode": "pair index 0",
+    "file_count": 88,
+    "layouts": "weights OIHW, biases O, activations CHW, input centered signed byte",
+    "manifest": "golden_checksums.json",
+    "sha256_validation": "manifest independently re-read and checked by sw/verify_golden_exports.py"
+  },
+  "known_limitations": [
+    "Flowers102 pair fixture has no per-sample source identifiers, so source IDs and split independence cannot be independently reconstructed.",
+    "The native 128x128 cases are deterministic stress checks only and do not contribute to 64x64 Flowers102 metrics or thresholds.",
+    "Results are CPU reference measurements, not FPGA fit, timing, board latency, or physical throughput evidence."
+  ],
+  "schema_version": 1
+}

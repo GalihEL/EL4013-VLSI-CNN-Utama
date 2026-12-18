@@ -1,0 +1,16 @@
+{
+  "img_size": 64,
+  "channels": [
+    1,
+    8,
+    8,
+    1
+  ],
+  "kernel_size": 3,
+  "padding": "same_zero_pad_1",
+  "residual_skip_conv3": true,
+  "input_offset": -128,
+  "shift": 7,
+  "rounding": "round_half_up_add_64_rshift_7",
+  "dataset": "Flowers102_grayscale_64x64"
+}

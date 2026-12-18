@@ -1,0 +1,86 @@
+{
+  "scope": "Declared frame stores and trained ROM payload only; excludes registers and mapping overhead",
+  "target": "xc7s25csga225-1",
+  "bram_capacity_bytes": 207360,
+  "bram_mapping_scope": "Hypothetical fixed-width packing of frame stores; excludes ROM and is not a Vivado result",
+  "bram_mapping_reference": "https://docs.amd.com/r/2025.2-English/ug953-vivado-7series-libraries/BRAM_SDP_MACRO",
+  "parameter_bytes_per_mode": {
+    "mode0_denoise": 788,
+    "mode1_deblur": 788
+  },
+  "max_absolute_accumulator_bound_by_mode_and_layer": {
+    "mode0_denoise": [
+      37552,
+      164962,
+      106827
+    ],
+    "mode1_deblur": [
+      52553,
+      207127,
+      91584
+    ]
+  },
+  "all_bounds_fit_signed_int32": true,
+  "dimensions": [
+    {
+      "size": 64,
+      "input_output_banks": {
+        "count": 6,
+        "word_bits": 8,
+        "depth_each": 1408
+      },
+      "baseline_hidden_banks": {
+        "count": 6,
+        "word_bits": 64,
+        "depth_each": 1408
+      },
+      "proposed_hidden_banks": {
+        "count": 6,
+        "word_bits": 64,
+        "depth_each": 64
+      },
+      "stored_input_and_output_bytes": 8448,
+      "baseline_hidden_bytes": 67584,
+      "proposed_hidden_bytes": 3072,
+      "baseline_total_bytes": 77608,
+      "proposed_total_bytes": 13096,
+      "example_frame_store_bram_mapping": {
+        "frame_ramb18": 6,
+        "baseline_hidden_ramb36": 18,
+        "proposed_hidden_ramb36": 6,
+        "baseline_ramb36_equivalent": 21.0,
+        "proposed_ramb36_equivalent": 9.0
+      }
+    },
+    {
+      "size": 128,
+      "input_output_banks": {
+        "count": 6,
+        "word_bits": 8,
+        "depth_each": 5504
+      },
+      "baseline_hidden_banks": {
+        "count": 6,
+        "word_bits": 64,
+        "depth_each": 5504
+      },
+      "proposed_hidden_banks": {
+        "count": 6,
+        "word_bits": 64,
+        "depth_each": 128
+      },
+      "stored_input_and_output_bytes": 33024,
+      "baseline_hidden_bytes": 264192,
+      "proposed_hidden_bytes": 6144,
+      "baseline_total_bytes": 298792,
+      "proposed_total_bytes": 40744,
+      "example_frame_store_bram_mapping": {
+        "frame_ramb18": 18,
+        "baseline_hidden_ramb36": 66,
+        "proposed_hidden_ramb36": 6,
+        "baseline_ramb36_equivalent": 75.0,
+        "proposed_ramb36_equivalent": 15.0
+      }
+    }
+  ]
+}

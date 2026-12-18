@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "positive_runs": [
+    {
+      "name": "fresh_real_evaluation_and_export",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture sw/trained_64x64/heldout_test_set.npz --checkpoint-dir <real-checkpoint-dir> --bank-dir sw/trained_64x64 --output-dir docs/evidence --torch-threads 1",
+      "exit_code": 0,
+      "observation": "Both modes evaluated 30 pairs; six native 128x128 cases and 88 golden payload files were emitted."
+    },
+    {
+      "name": "fresh_repeat_evaluation_and_export",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture sw/trained_64x64/heldout_test_set.npz --checkpoint-dir <real-checkpoint-dir> --bank-dir sw/trained_64x64 --output-dir <separate-temp-output> --torch-threads 1",
+      "exit_code": 0,
+      "observation": "Second fresh run reported the same paired means, gains, activation minima, six stress cases, and 88 payload files."
+    },
+    {
+      "name": "manifest_verifier_fresh_repo_export",
+      "command": "python -P -B sw/verify_golden_exports.py --root docs/evidence",
+      "exit_code": 0,
+      "observation": "All manifest payload hashes, canonical line formats, widths, shapes, and counts verified."
+    },
+    {
+      "name": "manifest_verifier_fresh_repeat_export",
+      "command": "python -P -B sw/verify_golden_exports.py --root <separate-temp-output>",
+      "exit_code": 0,
+      "observation": "All manifest payload hashes, canonical line formats, widths, shapes, and counts verified."
+    },
+    {
+      "name": "independent_repeat_hash_and_byte_compare",
+      "command": "PowerShell Get-FileHash -Algorithm SHA256 and byte comparison for every manifest payload in both output roots",
+      "exit_code": 0,
+      "observation": "88/88 payloads had independently matching SHA-256 values and were byte-identical across runs."
+    },
+    {
+      "name": "independent_payload_decode",
+      "command": "Python decode/hash/count check against freshly re-quantized banks and recomputed 64x64/128x128 integer maps",
+      "exit_code": 0,
+      "observation": "88/88 payloads matched validated mode banks and freshly computed CHW references with zero mismatches."
+    },
+    {
+      "name": "independent_metric_summary_recomputation",
+      "command": "Python recompute per-mode PSNR/SSIM means, gains, FP32/INT8 gaps, worst cases, densities, and stress coverage from model_metrics.json",
+      "exit_code": 0,
+      "observation": "30 unique pairs per mode, all per-image thresholds and summary values agreed; all six 128x128 cases were present."
+    }
+  ],
+  "cases": [
+    {
+      "name": "missing_pair_fixture",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture <missing-required.npz> --checkpoint-dir <real-checkpoint-dir> --bank-dir sw/trained_64x64 --output-dir <temporary-output>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: model evaluation/export failed: cannot read paired byte fixture <temporary-case-dir>\\missing-required.npz: [Errno 2] No such file or directory: '<temporary-case-dir>\\\\missing-required.npz'"
+    },
+    {
+      "name": "undersized_pair_fixture",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture <19-pair-fixture.npz> --checkpoint-dir <real-checkpoint-dir> --bank-dir sw/trained_64x64 --output-dir <temporary-output>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: model evaluation/export failed: paired fixture <temporary-case-dir>\\undersized.npz: expected at least 20 complete pairs, found 19"
+    },
+    {
+      "name": "missing_mode_checkpoint",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture sw/trained_64x64/heldout_test_set.npz --checkpoint-dir <missing-checkpoints> --bank-dir sw/trained_64x64 --output-dir <temporary-output>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: model evaluation/export failed: required mode 0 checkpoint is missing: <temporary-case-dir>\\missing-checkpoints\\mode0_denoise.pt"
+    },
+    {
+      "name": "mismatched_export_bank",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture sw/trained_64x64/heldout_test_set.npz --checkpoint-dir <real-checkpoint-dir> --bank-dir <isolated-mutated-bank> --output-dir <temporary-output>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: model evaluation/export failed: <temporary-case-dir>\\mismatched-bank\\mode0_denoise_w1.hex: bank word 0 mismatch, checkpoint quantizes to 7, bank contains 0"
+    },
+    {
+      "name": "corrupted_golden_output",
+      "command": "python -P -B sw/verify_golden_exports.py --root <isolated-corrupted-export-copy>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: golden/64/mode0_denoise_pair_000/input.hex: SHA-256 mismatch, expected de40cd2912594c2e74bfb4f9ac554c08500533205106f34447cc21682b4e2ff9, got df609cd8ce9a78718c84a40806d8c26b6e101fa1e6b2bb0b2a4bcb49f0c860d6"
+    },
+    {
+      "name": "malformed_pair_fixture_missing_blur",
+      "command": "python -P -B sw/evaluate_export.py --pair-fixture <fixture-without-blur.npz> --checkpoint-dir <real-checkpoint-dir> --bank-dir sw/trained_64x64 --output-dir <temporary-output>",
+      "exit_code": 1,
+      "expected_nonzero": true,
+      "diagnostic": "ERROR: model evaluation/export failed: paired fixture keys mismatch; missing=['blur'], unexpected=[]"
+    }
+  ]
+}

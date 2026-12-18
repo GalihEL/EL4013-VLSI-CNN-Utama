@@ -1,0 +1,64 @@
+{
+  "cases": 2,
+  "trace_values": 139264,
+  "outputs": 8192,
+  "mismatches": [],
+  "cycles_per_frame": [
+    {
+      "case_id": 0,
+      "mode": 0,
+      "command_cycle": 58,
+      "first_input_accept_cycle": 61,
+      "last_input_accept_cycle": 16441,
+      "first_mac_issue_cycle": 16449,
+      "first_output_accept_cycle": 79109,
+      "last_output_accept_cycle": 88664,
+      "last_layer_result_cycle": 79103,
+      "input_cycles": 16381,
+      "command_to_first_issue_cycles": 16391,
+      "input_last_to_first_issue_cycles": 8,
+      "compute_cycles": 62655,
+      "command_to_last_output_cycles": 88607,
+      "input_last_to_last_output_cycles": 72224,
+      "frame_interval_before_command_cycles": null
+    },
+    {
+      "case_id": 1,
+      "mode": 1,
+      "command_cycle": 88667,
+      "first_input_accept_cycle": 88673,
+      "last_input_accept_cycle": 105053,
+      "first_mac_issue_cycle": 105061,
+      "first_output_accept_cycle": 167721,
+      "last_output_accept_cycle": 177276,
+      "last_layer_result_cycle": 167715,
+      "input_cycles": 16381,
+      "command_to_first_issue_cycles": 16394,
+      "input_last_to_first_issue_cycles": 8,
+      "compute_cycles": 62655,
+      "command_to_last_output_cycles": 88610,
+      "input_last_to_last_output_cycles": 72224,
+      "frame_interval_before_command_cycles": 3
+    }
+  ],
+  "seed": 20261206,
+  "size": 64,
+  "case_sources": [
+    {
+      "case_id": 0,
+      "name": "impulse_0_low",
+      "mode": 0,
+      "source": "generated:edge_impulse_0_low"
+    },
+    {
+      "case_id": 1,
+      "name": "impulse_3_high",
+      "mode": 1,
+      "source": "generated:edge_impulse_3_high"
+    }
+  ],
+  "mode_switch_comparison": {},
+  "mode_switch_delta_cycles": null,
+  "expected_trace_values": 139264,
+  "passed": true
+}

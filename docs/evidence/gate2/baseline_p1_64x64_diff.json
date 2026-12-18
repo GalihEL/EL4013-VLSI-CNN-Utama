@@ -1,0 +1,88 @@
+{
+  "cases": 3,
+  "trace_values": 208896,
+  "outputs": 12288,
+  "mismatches": [],
+  "cycles_per_frame": [
+    {
+      "case_id": 0,
+      "mode": 0,
+      "command_cycle": 58,
+      "first_input_accept_cycle": 60,
+      "last_input_accept_cycle": 4155,
+      "first_mac_issue_cycle": 4163,
+      "first_output_accept_cycle": 393862,
+      "last_output_accept_cycle": 402052,
+      "last_layer_result_cycle": 393857,
+      "input_cycles": 4096,
+      "command_to_first_issue_cycles": 4105,
+      "input_last_to_first_issue_cycles": 8,
+      "compute_cycles": 389695,
+      "command_to_last_output_cycles": 401995,
+      "input_last_to_last_output_cycles": 397898,
+      "frame_interval_before_command_cycles": null
+    },
+    {
+      "case_id": 1,
+      "mode": 1,
+      "command_cycle": 402055,
+      "first_input_accept_cycle": 402057,
+      "last_input_accept_cycle": 406152,
+      "first_mac_issue_cycle": 406160,
+      "first_output_accept_cycle": 795859,
+      "last_output_accept_cycle": 804049,
+      "last_layer_result_cycle": 795854,
+      "input_cycles": 4096,
+      "command_to_first_issue_cycles": 4105,
+      "input_last_to_first_issue_cycles": 8,
+      "compute_cycles": 389695,
+      "command_to_last_output_cycles": 401995,
+      "input_last_to_last_output_cycles": 397898,
+      "frame_interval_before_command_cycles": 3
+    },
+    {
+      "case_id": 2,
+      "mode": 0,
+      "command_cycle": 804052,
+      "first_input_accept_cycle": 804054,
+      "last_input_accept_cycle": 808149,
+      "first_mac_issue_cycle": 808157,
+      "first_output_accept_cycle": 1197856,
+      "last_output_accept_cycle": 1206046,
+      "last_layer_result_cycle": 1197851,
+      "input_cycles": 4096,
+      "command_to_first_issue_cycles": 4105,
+      "input_last_to_first_issue_cycles": 8,
+      "compute_cycles": 389695,
+      "command_to_last_output_cycles": 401995,
+      "input_last_to_last_output_cycles": 397898,
+      "frame_interval_before_command_cycles": 3
+    }
+  ],
+  "seed": 20261206,
+  "size": 64,
+  "case_sources": [
+    {
+      "case_id": 0,
+      "name": "control_0_denoise",
+      "mode": 0,
+      "source": "generated:constant_127"
+    },
+    {
+      "case_id": 1,
+      "name": "control_1_deblur",
+      "mode": 1,
+      "source": "generated:constant_127"
+    },
+    {
+      "case_id": 2,
+      "name": "control_2_denoise",
+      "mode": 0,
+      "source": "generated:constant_127"
+    }
+  ],
+  "mode_switch_comparison": {},
+  "mode_switch_delta_cycles": null,
+  "expected_trace_values": 208896,
+  "passed": true
+}

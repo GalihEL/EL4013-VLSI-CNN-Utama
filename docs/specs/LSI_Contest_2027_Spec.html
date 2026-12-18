@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+<head>
+
+<script type="text/javascript"
+   src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+<link rel="shortcut icon" href="favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<link rel="stylesheet" href="style.css" type="text/css" />
+<SCRIPT TYPE="text/javascript" SRC="link.js"></SCRIPT>
+<title>LSI Design Contest</title>
+</head>
+<body>
+
+<div id="outline">
+	<div id="mainframe">
+		<div id="logo">
+			<p>| <a href="shiyou_1.html">Japanese </a>| English |</p>
+			<img src="LSIpicture-2027-HDL.png" alt="LSI design contest 2027" width="800" height="auto">
+		</div>
+		<div id="leftbox">
+			<div class="box">
+				<h1>Contents</h1>
+				<p><a href="index_e.html">TOP</a></p>
+				<p><a href="index_e.html#app">Guide for applicants</a></p>
+				<p><a href="shiyou_1e.html">Design Specification</a></p>
+				<p><a href="index_e.html#judge">Outline of examination</a></p>
+			</div>
+
+			<div class="box">
+				<h1>Design Specification</h1>
+				<a href="shiyou_1e.html#1">1. Overview</a><br>
+				<a href="shiyou_1e.html#2">2. Purpose</a><br>
+				<a href="shiyou_1e.html#3">3. Design environment</a><br>
+				<a href="shiyou_1e.html#4">4. Overview of the CNN</a><br>
+				<a href="shiyou_1e.html#5">5. Challenge</a><br>
+			</div>
+		</div>
+
+		<div id="rightbox">
+			<div class="box">
+				<h1>30th LSI Design Contest in Hokkaido&nbsp;&nbsp;Design Specification</h1>
+				<div class="spacer"></div>
+				<div class="subbox">
+					<a name="1" id="1"></a>
+					<h2>1. Overview</h2>
+					<p>In the 30th contest, participants will carry out the design through to hardware implementation, using hardware such as ZERO7 from Gigafirm.</p>
+					<p>Logic synthesis and implementation must target the chip mounted on ZERO7 (AMD Spartan-7 XC7S25CSGA225-1).</p>
+					<h3>About ZERO7</h3>
+					<p>ZERO7 is a Raspberry Pi HAT board that is stacked on the 40-pin GPIO header of a Raspberry Pi.</p>
+					<p>As shown in the architecture diagram in Figure 1, the GPIO pins of the Raspberry Pi are connected to the FPGA.</p>
+					<div align="center">
+						<img src="zero7_architecture-en.png" alt="ZERO7 architecture diagram" style="max-width:100%; height:auto;">
+						<p>Figure 1. Architecture of ZERO7</p>
+						<img src="PXL_20261010_015044237.jpg" alt="Photo of ZERO7" style="max-width:100%; height:auto;">
+						<p>Figure 2. Photo of ZERO7</p>
+					</div>
+					<p>By combining a Raspberry Pi with ZERO7, you can use the interfaces of the Raspberry Pi (camera input and monitor output),
+						and by developing LSI circuits on ZERO7, you can easily build a hardware accelerator.</p>
+					<h3>ZERO7 Documents (PDF)</h3>
+					<ul>
+						<li><a href="Initialize_20260618_EN.pdf" target="_blank" style="font-size:inherit;">Raspberry Pi and ZERO7: From Setup to Design and Operation</a></li>
+						<li><a href="ZERO7FPGA_Connection-table_261109_001.pdf" target="_blank" style="font-size:inherit;">ZERO7 FPGA Connection Table</a></li>
+					</ul>
+					<h3>Sample Files</h3>
+					<p>A sample that sends a button input on the Raspberry Pi to ZERO7 (FPGA) via GPIO27 and lights an LED.</p>
+					<ul>
+						<li><a href="using/Zero7.xdc" download style="font-size:inherit;">Zero7.xdc</a>&nbsp;:&nbsp;&nbsp;Constraint file for ZERO7 (pin assignments for clock, buttons, LEDs, and GPIO)</li>
+						<li><a href="using/pi_button_receiver.v" download style="font-size:inherit;">pi_button_receiver.v</a>&nbsp;:&nbsp;&nbsp;FPGA side: Verilog code that receives the signal from the Raspberry Pi and lights an LED</li>
+						<li><a href="using/raspi-zer07_button.py" download style="font-size:inherit;">raspi-zer07_button.py</a>&nbsp;:&nbsp;&nbsp;Raspberry Pi side: Python code that sends the button input to the FPGA via GPIO27</li>
+					</ul>
+					<h3>Task</h3>
+					<p>You will create an image classification model that classifies four classes: cat, dog, deer, and horse. For the image size and other details, please see <a href="shiyou_1e.html#4">Section 4</a>.</p>
+					<p>Validation images for the contest will be provided on the day. Your system reads the images from a camera, an SD card, etc.
+						and recognizes them. In your presentation, show how fast the recognition results are output.</p>
+				</div>
+			</div>
+
+			<div class="box">
+				<div class="subbox">
+					<a name="2" id="2"></a>
+					<h2>2. Purpose</h2>
+					<p>Hardware implementation of a CNN</p>
+					<p><font color="#ff0000"><b>Conditions:</b></font></p>
+					<ul>
+						<li><font color="#ff0000"><b>Specified image validation data</b></font></li>
+						<li><font color="#ff0000"><b>Real-time camera input</b></font></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="box">
+				<div class="subbox">
+					<a name="3" id="3"></a>
+					<h2>3. Design environment</h2>
+					<p>Synopsys&reg; Synplify Pro&reg; /Premier</p>
+					<p>Synopsys&reg; Design Compiler&reg;</p>
+					<p>Mathworks&reg; MATLAB&reg; /Simulink&reg;</p>
+					<p>AMD Vivado&reg; Design Suite (recommended version: 2025.2)</p>
+					<p>Target device: XC7S25CSGA225-1 (specify this as the part in Vivado)</p>
+					<p>Other logic synthesis tools</p>
+					<p>RTL hand coding (VHDL or Verilog-HDL)</p>
+					<p>Other design environments may also be used depending on your setup.</p>
+				</div>
+			</div>
+
+			<div class="box">
+				<div class="subbox">
+					<a name="4" id="4"></a>
+					<h2>4. Overview of the CNN</h2>
+					<h3>Input image size</h3>
+					<p>Design your CNN to accept 32&times;32 input images.</p>
+					<p>* You may use any dataset for training. However, the recognition targets (the classes to classify) will be specified by the organizers.</p>
+					<p><font color="#ff0000"><b>Recognition targets: four classes &mdash; cat, dog, deer, and horse</b></font></p>
+					<p>Create an image classification model that can classify these four classes. On the day of the contest, classification will be performed using photos prepared by the organizers.</p>
+					<h3>CNN structure</h3>
+					<p>For the CNN structure, please refer to the <a href="https://www.lsi-contest.com/2020/shiyou_3e.html">design overview</a> of the 23rd contest.
+						The structure of the hidden layers and other details is up to you.</p>
+				</div>
+			</div>
+
+			<div class="box">
+				<div class="subbox">
+					<a name="5" id="5"></a>
+					<h2>5. Challenge</h2>
+					<p>This time, we return to the CNN (Convolutional Neural Network), the foundation of AI, and teams compete on the image recognition accuracy and processing speed of the hardware they design. With the cooperation of our sponsors, Gigafirm Co., Ltd. and Radrix Co., Ltd., we will lend Spartan-7 FPGA boards that can be connected to a Raspberry Pi 5. By using the Raspberry Pi as the I/O device for image input and output, no device driver development is required, so students can focus on architecture and hardware design.</p>
+					<p>The challenge is divided into the following two classes.</p>
+
+					<h3 style="font-size:14px; color:#ff0000;">Class 1: Image Classification Class</h3>
+					<p>The task is limited to image classification. In Level 1 and Level 2, logic synthesis and implementation must target the chip mounted on <font color="#ff0000">ZERO7</font> (XC7S25CSGA225-1). Only in Level 3 (Unlimited) may you use any board, in addition to the synthesis report for XC7S25CSGA225-1.</p>
+					<div style="margin-left:1.5em;">
+					<h3>1. Level 1: Beginner</h3>
+					<p>Create a simple CNN (e.g., with a 3&times;3 input image), and synthesize and implement it targeting XC7S25CSGA225-1.</p>
+
+					<h3>2. Level 2: Intermediate</h3>
+					<p>Create a CNN for 32&times;32 input images, perform training and validation, and synthesize and implement it targeting XC7S25CSGA225-1.</p>
+
+					<h3>3. Level 3: Advanced</h3>
+					<p>Unlimited...</p>
+					<p>First, design an image classifier in a configuration that fits on XC7S25CSGA225-1 and present its synthesis report. In addition, as long as it is image classification, any board and any architecture &mdash; anything is OK, so please send us your various ideas.</p>
+					</div>
+
+					<div class="spacer"></div>
+					<h3 style="font-size:14px; color:#ff0000;">Class 2: ZERO7 Class</h3>
+					<p>The board is limited to ZERO7. However, the task is free (not limited to image classification). This class has Level 3 only.</p>
+					<div style="margin-left:1.5em;">
+					<h3>Level 3: Advanced</h3>
+					<p>Unlimited...</p>
+					<p>As long as you use ZERO7, anything is OK &mdash; not limited to image classification.</p>
+					</div>
+
+					<div class="spacer"></div>
+					<p><font color="#ff0000"><b>* Mandatory for all classes: synthesize your design so that it fits in the AMD Spartan-7 XC7S25CSGA225-1 (the chip on ZERO7), and submit the synthesis results (report). Even if you use another board in Unlimited, the synthesis report for XC7S25CSGA225-1 is required.</b></font></p>
+					<div class="spacer"></div>
+					<p>* For ZERO7 board lending and availability, please contact (Mail title: Zero7 board Univ. name Your name):<br>
+					&nbsp;&nbsp;&nbsp;&nbsp;Vietnam&nbsp;:&nbsp;&nbsp;Associate Prof. L&acirc;m &#272;&#7913;c, Kh&#7843;i, Univ. of Information Tech. (khaild@uit.edu.vn)<br>
+					&nbsp;&nbsp;&nbsp;&nbsp;Indonesia&nbsp;:&nbsp;&nbsp;Prof. Trio Adiono, ITB (tadiono@itb.ac.id)<br>
+					&nbsp;&nbsp;&nbsp;&nbsp;Other countries&nbsp;:&nbsp;&nbsp;support@LSI-contest.com</p>
+
+				</div>
+			</div>
+		</div>
+
+		<div id="copyright">
+			Copyright (C) 2026-2027 LSI Design Contest. All Rights Reserved.
+		</div>
+	</div>
+</div>
+
+</body>
+</html>
