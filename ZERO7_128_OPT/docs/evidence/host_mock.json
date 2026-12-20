@@ -1,0 +1,22 @@
+{
+  "backend": "mock only",
+  "frames": 72,
+  "mismatches": 0,
+  "rejected": {
+    "mosi": "input CRC mismatch",
+    "miso": "output CRC mismatch",
+    "short": "Short SPI transfer",
+    "abort": "Frame incomplete, wrong mode or incompatible RTL (status 0x00)",
+    "mode": "Frame incomplete, wrong mode or incompatible RTL (status 0xa5)"
+  },
+  "files": {
+    "bench_pi.py": "2bc9ef7c18793f3eadb748979b88ee1ce03b334b626368825e8f52067b1977e1",
+    "build.py": "e41b582fea4ec975362de44cbfbbb7b7a10483f85765f1bb166e87757c10acff",
+    "check_release.py": "cd09a4268de7dc8e3ef0c41e53fe48dd00dfa9af0f1dd8b41e510bbc72c4d4d9",
+    "pi_demo.py": "792c2b74e3ac40c3d71880cf1ac46e78982b6a709bde063bf90c409735761af8",
+    "plot.py": "febe27d8aade6e6a19afd1d4f0199828513f573a7a192ea8f246b78d9266d984",
+    "refine.py": "4393c144d207ea5762907564b88443b61d435a79c871606c7c89ec9e86a2e184",
+    "summarize.py": "4b6cb77fefff48a95a0b6775728c61f0d7693073e5d621c63ccc6777799f1d46",
+    "test_host.py": "fc25ad87ee0b155835250b2abefdcda95f643f80bbb9e33dc10cf8eb8033a5f2"
+  }
+}

@@ -1,4 +1,5 @@
-docs/evidence/golden/** text eol=lf
-docs/evidence/golden_checksums.json text eol=lf
-docs/evidence/model_metrics.json text eol=lf
-docs/evidence/model_cli_checks.json text eol=lf
+* -text
+*.bit binary
+*.dcp binary
+*.pt binary
+*.png binary

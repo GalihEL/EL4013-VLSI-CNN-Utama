@@ -1,43 +1,10 @@
-# Installers and raw backup archives (kept locally, excluded from git worktrees)
-*.exe
-*.crdownload
-archive/
-/dist/
-
-# Simulation artifacts
-*.vcd
-*.vvp
-*.out
-hw_rtl/sim/
-
-# Vivado temporary/build files (keep .tcl, .xdc, and reports/*.rpt)
-.Xil/
-*.jou
-*.log
-*.str
-*.dcp
-*.backup.*
-fpga/build/
-fpga/vivado_proj/
-fpga/pynq_reference/*.bit
-/sw/hs_err_pid*.dmp
-/sw/vivado_featurestore.json
-
-# Python & ML artifacts
 __pycache__/
-*.py[cod]
-.venv/
-.ipynb_checkpoints/
-docs/tutorial/demo_video/render/.hyperframes/
-*.hf-transaction-*/
-sw/datasets/
-sw/checkpoints/
-sw/gate2_work/
-docs/evidence/gate2_quick/
-docs/evidence/gate2_quick_*
-*.pt
-*.pth
-
-# OS / Editor
-.DS_Store
-Thumbs.db
+*.pyc
+.Xil/
+*.vvp
+*.vcd
+*.jou
+*.wdb
+fpga/build/
+DIV2K/
+*.zip

@@ -1,0 +1,49 @@
+{
+  "target": "xc7s25csga225-1",
+  "top": "zero7_test",
+  "base_bit": "8148889736187c62b70640a7f5d9c8a3b7bdce900b4eebd83162bc2a3af4b132",
+  "files": {
+    "board.xdc": "fc0d38489dd4f9bc35f2ba7c8b8100044594672f7492f06572d8d037182cf14b",
+    "speed_test.tcl": "ed0f1685e7d628e23b2ee22adb18ee8fb9cf928c396a96978ce41d088b0bd46d",
+    "rtl/cnn_spatial_mac.v": "0b1d7858d083efb5e90b5fe259e7891f741e28ca29ddc5465b50d5fd8e87e23d",
+    "rtl/z128_cnn.v": "4c89aaada06147eff42f6f8df0eb321feffeb6533d153f42b6fc59c6d7bf4451",
+    "rtl/z128_noise_bin.sv": "eaeb8f0cea8726ca0e264738fdb337473fb58109bebc8bc1d4b56aeeb0deb944",
+    "rtl/z128_restore.sv": "42e6c84cff501b00cbceb628785007dcbe23f935e6fec5dfe275620ed2b1e76b",
+    "rtl/zero7_clocking.v": "bb6b8bbf9e019e83f1f791619fbcc503d001d586ba7e9e7fed1ae0d20f578578",
+    "rtl/zero7_test.sv": "b954eaf95e0e36ccbd9dfb049ad14b4e3701d6b3c4b6d50b4341e4f828e60fff",
+    "vectors/in0.mem": "b0763fdcb700bb50d5e988a125c7dfa70533623f8c1c7f40b52d3b693077e018",
+    "vectors/in1.mem": "c6b74487cb2af49fa70f66a6d2662a567ae62c3dfe840b0f28a0b4f2009ab1c4",
+    "vectors/out0.mem": "c18451929c1695c177083cbe559f2335eef9059a3bddc87dff87c9245df23536",
+    "vectors/out1.mem": "a46b624d44c0eae9bd3b349c1c41b5930ac6d824de132a857ca13e38f6872f2f",
+    "weights/mode0_denoise_b1.mem": "862644c7808f3947393ec8fb7eb8fa3fd4846c90e8cb69e83447cdafcad88186",
+    "weights/mode0_denoise_b2.mem": "e6cadf072283f1a20b3a8d3a683767ccb6d20da1858a084a7c7b03d3364b8f13",
+    "weights/mode0_denoise_b3.mem": "827b3f6a90438916694068d5d802fbb16c2fb0e0e892210a14a3eefe300cb635",
+    "weights/mode0_denoise_w1.mem": "185d0bd4f3086fcab87ea53d3b27856ca8ae4bc6d5c31e265dbc3241afddeb64",
+    "weights/mode0_denoise_w2.mem": "912c07b6826d08f247d603549fcdce73b570a924c9f11e74c910187f9d4ec4ee",
+    "weights/mode0_denoise_w3.mem": "bb12addaa2a1aa680671d64a74cd6e4acb9274f3d576248195fa0e2db8fc72e1",
+    "weights/mode1_deblur_b1.mem": "822488218708764fd9fb8a1ccb4050992a62cd28625a1a26d4233ea37e63291d",
+    "weights/mode1_deblur_b2.mem": "b31da9f2e86fb3a1cb8f6743e5ef9c53feb943df56f2c46d253107d989266588",
+    "weights/mode1_deblur_b3.mem": "9171dae6b00677672dda04929e35f88baf5476d991b0928867c3e0f007df9257",
+    "weights/mode1_deblur_w1.mem": "ee84a47154545295c62839654e1b0441a54d87d8ab85a31a8904d56aab12c0cf",
+    "weights/mode1_deblur_w2.mem": "5795ae4944a4682e773bcbdf29074635800387f6829d1d8bae60f56c68623a50",
+    "weights/mode1_deblur_w3.mem": "d793971110da8a5f63b5c5cde181f70b0b1723f109e2bdfb8c5ad1a68e623f46"
+  },
+  "exit_code": 0,
+  "125": {
+    "drc.rpt": "6db48b6e1b09379cb5863f511f9496b7cb24a488dfae4ba911cfbbe2e3eae6b8",
+    "metrics.tsv": "7c6ad99de507770415b4ff0d50d9252dab26d40bc0d6b57dff5f7488b984354e",
+    "route.rpt": "5c89242cec5408bdd491996e9424d697333d10d42be0cfa36f5a8264449013a8",
+    "timing.rpt": "79262f5136442e7d8172fb906e65aed201ace488a7ce2824ba09fe4c917b879e",
+    "util.rpt": "20ad3e2477231c44cf7c5e9106de48e27626c348c4bd69b225c14527224e2938",
+    "zero7_test_125MHz.bit": "4ac68ccbfed122a9f208aa9f6bc44a34c8405514c156bafc76aa41b539457097"
+  },
+  "150": {
+    "drc.rpt": "5ae683b6d9c0f81b0cf4a860cde0ec701999dd977f735d5827d89481022f058d",
+    "metrics.tsv": "8c64b64218a73973bf918d403f0f2b883900decc331b836ab7085745cfab6075",
+    "route.rpt": "5c89242cec5408bdd491996e9424d697333d10d42be0cfa36f5a8264449013a8",
+    "timing.rpt": "9213c83003271792b36d5b9c149b0c46545ebf4a82ca53b7d4695672ab2c9560",
+    "util.rpt": "01e4a42f87e3f65d7c19a861858c5daa074e90306fcd709d8017d6ed7a798a91",
+    "zero7_test_150MHz.bit": "455de93db7b4c83a75d1b13f68bc177c5a3808ec3b9684a18d3fc44a642bd2d7"
+  },
+  "checkpoint_sha256": "a607d47ee98deae3e97d0c7af3a3a12d647f24a36441bfb351d0797295a25658"
+}

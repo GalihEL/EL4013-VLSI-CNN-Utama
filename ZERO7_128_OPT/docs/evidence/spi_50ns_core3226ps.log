@@ -1,0 +1,7 @@
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+PASS case=0 spi_half_ns=50 core_half_ps=3226 wait_cycles=185173 exact=16384 chunks=8+8 abort=ok status_crc=ok
+PASS case=1 spi_half_ns=50 core_half_ps=3226 wait_cycles=185173 exact=16384 chunks=8+8 abort=ok status_crc=ok
+- /home/user/.cache/z128tools/p8fineTokiyy/hw_rtl/tb/tb_spi.sv:75: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 55ms; walltime 21.854 s; speed 2.517 ms/s
+- Verilator: cpu 21.808 s on 1 threads; alloced 57 MB

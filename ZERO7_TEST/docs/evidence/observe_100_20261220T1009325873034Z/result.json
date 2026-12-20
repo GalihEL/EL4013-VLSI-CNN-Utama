@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "nominal_mhz": 100,
+  "measurement": "XC7S25 JTAG SAMPLE output cells, host timestamps",
+  "configured": true,
+  "device_ids": [
+    "037c4093",
+    "037c4093"
+  ],
+  "id_checks": true,
+  "trace_complete": true,
+  "samples": 422,
+  "duration_s": 11.9940585,
+  "median_gap_s": 0.03099849999999993,
+  "max_gap_s": 0.03843149999999973,
+  "outputs_enabled": true,
+  "D5_edges": 36,
+  "D6_edges": 0,
+  "D6_levels": [
+    0
+  ],
+  "expected_D5_hz": 1.4901161193847656,
+  "observed_D5_hz": 1.4916599692909833,
+  "pixels_per_pair": 32768,
+  "full_pixel_readback": false,
+  "spi_tested": false,
+  "fmax_measured": false,
+  "trace_sha256": "07161f572de3d73764d4523606d37e0a5efd7cad7e7f77aaa451a2429a0df041",
+  "log_sha256": "ed4936301ba670b261e7c8415e4aa58a0944d19b35606817945089888dafac34"
+}

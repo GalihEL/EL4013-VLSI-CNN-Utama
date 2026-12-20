@@ -1,0 +1,16 @@
+{
+  "bit": "zero7_test_150MHz.bit",
+  "bit_sha256": "455de93db7b4c83a75d1b13f68bc177c5a3808ec3b9684a18d3fc44a642bd2d7",
+  "metrics": {
+    "mhz": "150",
+    "m": "45",
+    "d": "6",
+    "period_ns": "6.667",
+    "wns_ns": "0.003",
+    "whs_ns": "0.066",
+    "drc_warning": "PLBUFGOPT-1"
+  },
+  "script_sha256": "4f7391f010ca9b20f6728b045bab2c78bdaef6e29878fc1b6a430fe56dc8fd89",
+  "decoder_sha256": "7104e6004b1d4ac039f8fadcf4743281e2b46496bd476b5e5b10a5c24dcfcffc",
+  "exit_code": 0
+}

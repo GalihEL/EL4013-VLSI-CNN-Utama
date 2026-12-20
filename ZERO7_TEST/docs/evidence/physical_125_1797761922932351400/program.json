@@ -1,0 +1,16 @@
+{
+  "bit": "zero7_test_125MHz.bit",
+  "bit_sha256": "4ac68ccbfed122a9f208aa9f6bc44a34c8405514c156bafc76aa41b539457097",
+  "metrics": {
+    "mhz": "125",
+    "m": "50",
+    "d": "8",
+    "period_ns": "8.000",
+    "wns_ns": "1.337",
+    "whs_ns": "0.066",
+    "drc_warning": "PLBUFGOPT-1"
+  },
+  "script_sha256": "4f7391f010ca9b20f6728b045bab2c78bdaef6e29878fc1b6a430fe56dc8fd89",
+  "decoder_sha256": "7104e6004b1d4ac039f8fadcf4743281e2b46496bd476b5e5b10a5c24dcfcffc",
+  "exit_code": 0
+}

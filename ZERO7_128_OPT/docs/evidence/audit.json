@@ -1,0 +1,272 @@
+{
+  "zip_sha256": "0ec204ad282975cee88e9d963708eccd825bc2bda3284665309c36f8fe3fb75c",
+  "archive": "z128_v2_FULL_b24_s12000_hasil.zip",
+  "files_checked": 139,
+  "simulation": {
+    "core": {
+      "tool": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "frames": 24,
+      "pixels": 393216,
+      "mismatches": 0,
+      "build_warnings": [
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:221:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:222:49: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:223:56: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:224:56: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:225:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:226:54: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_read_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:227:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_y' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:437:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:440:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits."
+      ]
+    },
+    "spi_500ns": {
+      "tool": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "frames": 2,
+      "pixels": 32768,
+      "mismatches": 0,
+      "build_warnings": [
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:221:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:222:49: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:223:56: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:224:56: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:225:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:226:54: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_read_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:227:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_y' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:437:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:440:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits."
+      ]
+    },
+    "spi_125ns": {
+      "tool": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+      "frames": 2,
+      "pixels": 32768,
+      "mismatches": 0,
+      "build_warnings": [
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:221:49: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:222:49: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:223:56: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:224:56: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_count' generates 14 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:225:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'input_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:226:54: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_read_row' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:227:42: Operator MODDIV expects 32 bits on the LHS, but LHS's VARREF 'output_y' generates 7 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:437:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits.",
+        "%Warning-WIDTHEXPAND: hw_rtl/rtl/z128_cnn.v:440:66: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'pipe_row' generates 8 bits."
+      ]
+    }
+  },
+  "device": "cuda",
+  "split": {
+    "train": 800,
+    "valid": 24,
+    "test": 76,
+    "regression": 0
+  },
+  "training": {
+    "mode0_denoise": {
+      "step": 12000,
+      "best": {
+        "step": 7800,
+        "qat": true,
+        "val_int8_psnr": 31.493236541748047,
+        "loss": 1.599902868270874
+      },
+      "export_matches": true,
+      "counts": [
+        12410,
+        23457,
+        20308,
+        19816,
+        25308,
+        34733,
+        38461,
+        12707
+      ]
+    },
+    "mode1_deblur": {
+      "step": 12000,
+      "best": {
+        "step": 9600,
+        "qat": true,
+        "val_int8_psnr": 29.515296936035156,
+        "loss": 1.8857383728027344
+      },
+      "export_matches": true,
+      "counts": [
+        87708,
+        29597,
+        22492,
+        21281,
+        21027,
+        20756,
+        18579,
+        8960
+      ]
+    }
+  },
+  "cases": {
+    "denoise_5": {
+      "input_db": 34.20902057843744,
+      "pilot_db": 35.38684064618428,
+      "full_db": 35.833029924666256,
+      "gain_db": 1.6240093462288236,
+      "delta_pilot_db": 0.44618927848196926,
+      "ci95_delta_pilot_db": [
+        0.3495566784600165,
+        0.5503683526366376
+      ],
+      "full_ssim": 0.9368229068765827,
+      "delta_ssim": 0.0119584404119033,
+      "lower_than_input": 6,
+      "better_than_input": 70,
+      "better_than_pilot": 67
+    },
+    "denoise_15": {
+      "input_db": 24.830311891185612,
+      "pilot_db": 30.391747471789035,
+      "full_db": 30.578079757766197,
+      "gain_db": 5.747767866580581,
+      "delta_pilot_db": 0.18633228597715393,
+      "ci95_delta_pilot_db": [
+        0.12334726690844827,
+        0.25165325345110007
+      ],
+      "full_ssim": 0.8474437630251186,
+      "delta_ssim": 0.0061386854163746575,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 59
+    },
+    "denoise_25": {
+      "input_db": 20.56858858600633,
+      "pilot_db": 28.13216424082601,
+      "full_db": 28.33307131813957,
+      "gain_db": 7.764482732133241,
+      "delta_pilot_db": 0.200907077313557,
+      "ci95_delta_pilot_db": [
+        0.14875159430614754,
+        0.26222792549355706
+      ],
+      "full_ssim": 0.7790599390863181,
+      "delta_ssim": 0.005354608869585662,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 65
+    },
+    "denoise_50": {
+      "input_db": 15.069444014418563,
+      "pilot_db": 24.326558373475237,
+      "full_db": 24.58849730677733,
+      "gain_db": 9.519053292358773,
+      "delta_pilot_db": 0.26193893330209644,
+      "ci95_delta_pilot_db": [
+        0.21785975784168216,
+        0.3098669447360898
+      ],
+      "full_ssim": 0.6140890604407947,
+      "delta_ssim": 0.01260701602593449,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 73
+    },
+    "blur_0deg": {
+      "input_db": 30.325198338447187,
+      "pilot_db": 31.229691192240466,
+      "full_db": 31.36019775505595,
+      "gain_db": 1.0349994166087653,
+      "delta_pilot_db": 0.13050656281548936,
+      "ci95_delta_pilot_db": [
+        0.08834994674836506,
+        0.17986249369182952
+      ],
+      "full_ssim": 0.9052196272138968,
+      "delta_ssim": 0.00017243189660507156,
+      "lower_than_input": 4,
+      "better_than_input": 72,
+      "better_than_pilot": 63
+    },
+    "blur_45deg": {
+      "input_db": 29.99056895249533,
+      "pilot_db": 31.45281954188979,
+      "full_db": 31.486880686455354,
+      "gain_db": 1.496311733960031,
+      "delta_pilot_db": 0.0340611445655744,
+      "ci95_delta_pilot_db": [
+        0.00274557042382034,
+        0.06905736373863447
+      ],
+      "full_ssim": 0.9049605296583856,
+      "delta_ssim": -0.0003571083311176165,
+      "lower_than_input": 3,
+      "better_than_input": 73,
+      "better_than_pilot": 49
+    },
+    "blur_25deg": {
+      "input_db": 30.09482411003441,
+      "pilot_db": 31.981079703184612,
+      "full_db": 31.997492383688034,
+      "gain_db": 1.902668273653629,
+      "delta_pilot_db": 0.01641268050342859,
+      "ci95_delta_pilot_db": [
+        -0.030580940395621804,
+        0.06729830663301149
+      ],
+      "full_ssim": 0.9155277246452393,
+      "delta_ssim": -0.0018548100277526634,
+      "lower_than_input": 2,
+      "better_than_input": 74,
+      "better_than_pilot": 38
+    },
+    "mixed_5": {
+      "input_db": 27.967243670696497,
+      "pilot_db": 29.877619523432497,
+      "full_db": 30.07216791305199,
+      "gain_db": 2.1049242423554992,
+      "delta_pilot_db": 0.19454838961948598,
+      "ci95_delta_pilot_db": [
+        0.1338900245886674,
+        0.28240866619519517
+      ],
+      "full_ssim": 0.8600155973970655,
+      "delta_ssim": 0.004949406182868449,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 72
+    },
+    "mixed_15": {
+      "input_db": 23.099564708187085,
+      "pilot_db": 27.33591346262958,
+      "full_db": 27.591627800597884,
+      "gain_db": 4.4920630924108,
+      "delta_pilot_db": 0.2557143379683074,
+      "ci95_delta_pilot_db": [
+        0.18142503139389585,
+        0.3418745409876899
+      ],
+      "full_ssim": 0.7553629469223722,
+      "delta_ssim": 0.012660018085925744,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 63
+    },
+    "mixed_25": {
+      "input_db": 19.45093912682206,
+      "pilot_db": 24.826475674635727,
+      "full_db": 25.197698053396593,
+      "gain_db": 5.746758926574526,
+      "delta_pilot_db": 0.3712223787608641,
+      "ci95_delta_pilot_db": [
+        0.2772246925811608,
+        0.4772772860943834
+      ],
+      "full_ssim": 0.6392305548666348,
+      "delta_ssim": 0.03178460703157838,
+      "lower_than_input": 0,
+      "better_than_input": 76,
+      "better_than_pilot": 70
+    }
+  },
+  "matched_inputs": 760,
+  "integer_output_pixels": 12451840,
+  "status": "PASS"
+}

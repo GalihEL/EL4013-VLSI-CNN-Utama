@@ -1,0 +1,15 @@
+{
+  "backend": "CPython mock, not a physical Pico or ZERO7",
+  "results": [
+    {
+      "mode": 0,
+      "matched": 16384,
+      "negative_checks": 5
+    },
+    {
+      "mode": 1,
+      "matched": 16384,
+      "negative_checks": 5
+    }
+  ]
+}

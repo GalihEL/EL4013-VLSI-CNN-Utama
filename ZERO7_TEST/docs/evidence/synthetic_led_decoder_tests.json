@@ -1,0 +1,38 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "100": {
+      "pass": "PASS",
+      "fail": "FAIL",
+      "disabled": "INCONCLUSIVE",
+      "stuck": "INCONCLUSIVE",
+      "glitch": "INCONCLUSIVE",
+      "wrong_rate": "INCONCLUSIVE",
+      "crc": "INCONCLUSIVE",
+      "missing_id": "INCONCLUSIVE",
+      "truncated": "INCONCLUSIVE"
+    },
+    "125": {
+      "pass": "PASS",
+      "fail": "FAIL",
+      "disabled": "INCONCLUSIVE",
+      "stuck": "INCONCLUSIVE",
+      "glitch": "INCONCLUSIVE",
+      "wrong_rate": "INCONCLUSIVE",
+      "crc": "INCONCLUSIVE",
+      "missing_id": "INCONCLUSIVE",
+      "truncated": "INCONCLUSIVE"
+    },
+    "150": {
+      "pass": "PASS",
+      "fail": "FAIL",
+      "disabled": "INCONCLUSIVE",
+      "stuck": "INCONCLUSIVE",
+      "glitch": "INCONCLUSIVE",
+      "wrong_rate": "INCONCLUSIVE",
+      "crc": "INCONCLUSIVE",
+      "missing_id": "INCONCLUSIVE",
+      "truncated": "INCONCLUSIVE"
+    }
+  }
+}

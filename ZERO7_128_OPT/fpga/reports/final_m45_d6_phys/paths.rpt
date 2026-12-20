@@ -1,0 +1,957 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Sat Dec 19 20:26:23 2026
+| Host         : ZERO7-PC running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 15 -file paths.rpt
+| Design       : zero7_128_top
+| Device       : 7s25-csga225
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.216ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__11/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[1].taps[2].weights_reg[91]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.357ns  (logic 0.773ns (12.159%)  route 5.584ns (87.841%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.138ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.925ns = ( 4.742 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.283ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.551    -2.283    restore/engine/sys
+    SLICE_X12Y19         FDRE                                         r  restore/engine/asub_reg[2]_rep__11/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y19         FDRE (Prop_fdre_C_Q)         0.478    -1.805 r  restore/engine/asub_reg[2]_rep__11/Q
+                         net (fo=31, routed)          5.584     3.779    restore/engine/asub_reg[2]_rep__11_n_0
+    SLICE_X28Y75         LUT6 (Prop_lut6_I0_O)        0.295     4.074 r  restore/engine/lanes[1].taps[2].weights[91]_i_1/O
+                         net (fo=1, routed)           0.000     4.074    restore/engine/lanes[1].taps[2].weights_reg0[3]
+    SLICE_X28Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[91]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.414     4.742    restore/engine/sys
+    SLICE_X28Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[91]/C
+                         clock pessimism             -0.496     4.246    
+                         clock uncertainty           -0.036     4.210    
+    SLICE_X28Y75         FDRE (Setup_fdre_C_D)        0.081     4.291    restore/engine/lanes[1].taps[2].weights_reg[91]
+  -------------------------------------------------------------------
+                         required time                          4.291    
+                         arrival time                          -4.074    
+  -------------------------------------------------------------------
+                         slack                                  0.216    
+
+Slack (MET) :             0.232ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__11/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[5].taps[1].weights_reg[368]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.353ns  (logic 0.773ns (12.167%)  route 5.580ns (87.833%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.122ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.909ns = ( 4.758 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.283ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.551    -2.283    restore/engine/sys
+    SLICE_X12Y19         FDRE                                         r  restore/engine/asub_reg[2]_rep__11/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y19         FDRE (Prop_fdre_C_Q)         0.478    -1.805 r  restore/engine/asub_reg[2]_rep__11/Q
+                         net (fo=31, routed)          5.580     3.775    restore/engine/asub_reg[2]_rep__11_n_0
+    SLICE_X10Y55         LUT6 (Prop_lut6_I4_O)        0.295     4.070 r  restore/engine/lanes[5].taps[1].weights[368]_i_1/O
+                         net (fo=1, routed)           0.000     4.070    restore/engine/lanes[5].taps[1].weights[368]_i_1_n_0
+    SLICE_X10Y55         FDRE                                         r  restore/engine/lanes[5].taps[1].weights_reg[368]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.430     4.758    restore/engine/sys
+    SLICE_X10Y55         FDRE                                         r  restore/engine/lanes[5].taps[1].weights_reg[368]/C
+                         clock pessimism             -0.496     4.262    
+                         clock uncertainty           -0.036     4.226    
+    SLICE_X10Y55         FDRE (Setup_fdre_C_D)        0.077     4.303    restore/engine/lanes[5].taps[1].weights_reg[368]
+  -------------------------------------------------------------------
+                         required time                          4.303    
+                         arrival time                          -4.070    
+  -------------------------------------------------------------------
+                         slack                                  0.232    
+
+Slack (MET) :             0.233ns  (required time - arrival time)
+  Source:                 restore/engine/layer_sel_reg[1]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[1].taps[2].weights_reg[95]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.336ns  (logic 0.580ns (9.154%)  route 5.756ns (90.846%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.141ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.925ns = ( 4.742 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.280ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.554    -2.280    restore/engine/sys
+    SLICE_X13Y17         FDRE                                         r  restore/engine/layer_sel_reg[1]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y17         FDRE (Prop_fdre_C_Q)         0.456    -1.824 r  restore/engine/layer_sel_reg[1]_rep__5/Q
+                         net (fo=39, routed)          5.756     3.932    restore/engine/layer_sel_reg[1]_rep__5_n_0
+    SLICE_X30Y75         LUT6 (Prop_lut6_I4_O)        0.124     4.056 r  restore/engine/lanes[1].taps[2].weights[95]_i_1/O
+                         net (fo=1, routed)           0.000     4.056    restore/engine/lanes[1].taps[2].weights_reg0[7]
+    SLICE_X30Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[95]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.414     4.742    restore/engine/sys
+    SLICE_X30Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[95]/C
+                         clock pessimism             -0.496     4.246    
+                         clock uncertainty           -0.036     4.210    
+    SLICE_X30Y75         FDRE (Setup_fdre_C_D)        0.079     4.289    restore/engine/lanes[1].taps[2].weights_reg[95]
+  -------------------------------------------------------------------
+                         required time                          4.289    
+                         arrival time                          -4.056    
+  -------------------------------------------------------------------
+                         slack                                  0.233    
+
+Slack (MET) :             0.234ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__11/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[7].taps[4].weights_reg[538]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.291ns  (logic 0.773ns (12.287%)  route 5.518ns (87.713%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.137ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.924ns = ( 4.743 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.283ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.551    -2.283    restore/engine/sys
+    SLICE_X12Y19         FDRE                                         r  restore/engine/asub_reg[2]_rep__11/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y19         FDRE (Prop_fdre_C_Q)         0.478    -1.805 r  restore/engine/asub_reg[2]_rep__11/Q
+                         net (fo=31, routed)          5.518     3.713    restore/engine/asub_reg[2]_rep__11_n_0
+    SLICE_X11Y76         LUT6 (Prop_lut6_I4_O)        0.295     4.008 r  restore/engine/lanes[7].taps[4].weights[538]_i_1/O
+                         net (fo=1, routed)           0.000     4.008    restore/engine/lanes[7].taps[4].weights[538]_i_1_n_0
+    SLICE_X11Y76         FDRE                                         r  restore/engine/lanes[7].taps[4].weights_reg[538]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.415     4.743    restore/engine/sys
+    SLICE_X11Y76         FDRE                                         r  restore/engine/lanes[7].taps[4].weights_reg[538]/C
+                         clock pessimism             -0.496     4.247    
+                         clock uncertainty           -0.036     4.211    
+    SLICE_X11Y76         FDRE (Setup_fdre_C_D)        0.031     4.242    restore/engine/lanes[7].taps[4].weights_reg[538]
+  -------------------------------------------------------------------
+                         required time                          4.242    
+                         arrival time                          -4.008    
+  -------------------------------------------------------------------
+                         slack                                  0.234    
+
+Slack (MET) :             0.246ns  (required time - arrival time)
+  Source:                 restore/mode_reg/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[7].bias_reg[225]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.364ns  (logic 0.773ns (12.147%)  route 5.591ns (87.853%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.826ns = ( 4.840 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.265ns
+    Clock Pessimism Removal (CPR):    -0.489ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.569    -2.265    restore/sys
+    SLICE_X26Y44         FDRE                                         r  restore/mode_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y44         FDRE (Prop_fdre_C_Q)         0.478    -1.787 r  restore/mode_reg/Q
+                         net (fo=149, routed)         5.591     3.804    restore/engine/mode
+    SLICE_X5Y8           LUT3 (Prop_lut3_I2_O)        0.295     4.099 r  restore/engine/lanes[7].bias_reg[225]_i_1/O
+                         net (fo=1, routed)           0.000     4.099    restore/engine/lanes[7].bias_reg[225]_i_1_n_0
+    SLICE_X5Y8           FDRE                                         r  restore/engine/lanes[7].bias_reg[225]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.512     4.840    restore/engine/sys
+    SLICE_X5Y8           FDRE                                         r  restore/engine/lanes[7].bias_reg[225]/C
+                         clock pessimism             -0.489     4.352    
+                         clock uncertainty           -0.036     4.316    
+    SLICE_X5Y8           FDRE (Setup_fdre_C_D)        0.029     4.345    restore/engine/lanes[7].bias_reg[225]
+  -------------------------------------------------------------------
+                         required time                          4.345    
+                         arrival time                          -4.099    
+  -------------------------------------------------------------------
+                         slack                                  0.246    
+
+Slack (MET) :             0.251ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__11/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[7].taps[1].weights_reg[513]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.330ns  (logic 0.773ns (12.212%)  route 5.557ns (87.788%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.129ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.916ns = ( 4.751 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.283ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.551    -2.283    restore/engine/sys
+    SLICE_X12Y19         FDRE                                         r  restore/engine/asub_reg[2]_rep__11/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y19         FDRE (Prop_fdre_C_Q)         0.478    -1.805 r  restore/engine/asub_reg[2]_rep__11/Q
+                         net (fo=31, routed)          5.557     3.752    restore/engine/asub_reg[2]_rep__11_n_0
+    SLICE_X12Y65         LUT6 (Prop_lut6_I1_O)        0.295     4.047 r  restore/engine/lanes[7].taps[1].weights[513]_i_1/O
+                         net (fo=1, routed)           0.000     4.047    restore/engine/lanes[7].taps[1].weights[513]_i_1_n_0
+    SLICE_X12Y65         FDRE                                         r  restore/engine/lanes[7].taps[1].weights_reg[513]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.423     4.751    restore/engine/sys
+    SLICE_X12Y65         FDRE                                         r  restore/engine/lanes[7].taps[1].weights_reg[513]/C
+                         clock pessimism             -0.496     4.255    
+                         clock uncertainty           -0.036     4.219    
+    SLICE_X12Y65         FDRE (Setup_fdre_C_D)        0.079     4.298    restore/engine/lanes[7].taps[1].weights_reg[513]
+  -------------------------------------------------------------------
+                         required time                          4.298    
+                         arrival time                          -4.047    
+  -------------------------------------------------------------------
+                         slack                                  0.251    
+
+Slack (MET) :             0.270ns  (required time - arrival time)
+  Source:                 restore/engine/layer_sel_reg[1]_rep__6/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[1].taps[2].weights_reg[93]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.227ns  (logic 0.642ns (10.310%)  route 5.585ns (89.690%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.213ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.925ns = ( 4.742 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.208ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.626    -2.208    restore/engine/sys
+    SLICE_X6Y14          FDRE                                         r  restore/engine/layer_sel_reg[1]_rep__6/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y14          FDRE (Prop_fdre_C_Q)         0.518    -1.690 r  restore/engine/layer_sel_reg[1]_rep__6/Q
+                         net (fo=39, routed)          5.585     3.895    restore/engine/layer_sel_reg[1]_rep__6_n_0
+    SLICE_X28Y75         LUT6 (Prop_lut6_I4_O)        0.124     4.019 r  restore/engine/lanes[1].taps[2].weights[93]_i_1/O
+                         net (fo=1, routed)           0.000     4.019    restore/engine/lanes[1].taps[2].weights_reg0[5]
+    SLICE_X28Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[93]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.414     4.742    restore/engine/sys
+    SLICE_X28Y75         FDRE                                         r  restore/engine/lanes[1].taps[2].weights_reg[93]/C
+                         clock pessimism             -0.496     4.246    
+                         clock uncertainty           -0.036     4.210    
+    SLICE_X28Y75         FDRE (Setup_fdre_C_D)        0.079     4.289    restore/engine/lanes[1].taps[2].weights_reg[93]
+  -------------------------------------------------------------------
+                         required time                          4.289    
+                         arrival time                          -4.019    
+  -------------------------------------------------------------------
+                         slack                                  0.270    
+
+Slack (MET) :             0.271ns  (required time - arrival time)
+  Source:                 restore/engine/layer_sel_reg[0]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[0].taps[4].weights_reg[32]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.264ns  (logic 0.642ns (10.250%)  route 5.622ns (89.750%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.173ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.898ns = ( 4.768 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.214ns
+    Clock Pessimism Removal (CPR):    -0.489ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.620    -2.214    restore/engine/sys
+    SLICE_X6Y18          FDRE                                         r  restore/engine/layer_sel_reg[0]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y18          FDRE (Prop_fdre_C_Q)         0.518    -1.696 r  restore/engine/layer_sel_reg[0]_rep__5/Q
+                         net (fo=37, routed)          5.622     3.926    restore/engine/layer_sel_reg[0]_rep__5_n_0
+    SLICE_X30Y20         LUT6 (Prop_lut6_I5_O)        0.124     4.050 r  restore/engine/lanes[0].taps[4].weights[32]_i_1/O
+                         net (fo=1, routed)           0.000     4.050    restore/engine/lanes[0].taps[4].weights[32]_i_1_n_0
+    SLICE_X30Y20         FDRE                                         r  restore/engine/lanes[0].taps[4].weights_reg[32]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.440     4.768    restore/engine/sys
+    SLICE_X30Y20         FDRE                                         r  restore/engine/lanes[0].taps[4].weights_reg[32]/C
+                         clock pessimism             -0.489     4.280    
+                         clock uncertainty           -0.036     4.244    
+    SLICE_X30Y20         FDRE (Setup_fdre_C_D)        0.077     4.321    restore/engine/lanes[0].taps[4].weights_reg[32]
+  -------------------------------------------------------------------
+                         required time                          4.321    
+                         arrival time                          -4.050    
+  -------------------------------------------------------------------
+                         slack                                  0.271    
+
+Slack (MET) :             0.283ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__11/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[7].taps[1].weights_reg[519]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.243ns  (logic 0.773ns (12.381%)  route 5.470ns (87.619%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.133ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.920ns = ( 4.747 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.283ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.551    -2.283    restore/engine/sys
+    SLICE_X12Y19         FDRE                                         r  restore/engine/asub_reg[2]_rep__11/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y19         FDRE (Prop_fdre_C_Q)         0.478    -1.805 r  restore/engine/asub_reg[2]_rep__11/Q
+                         net (fo=31, routed)          5.470     3.666    restore/engine/asub_reg[2]_rep__11_n_0
+    SLICE_X11Y69         LUT6 (Prop_lut6_I3_O)        0.295     3.961 r  restore/engine/lanes[7].taps[1].weights[519]_i_1/O
+                         net (fo=1, routed)           0.000     3.961    restore/engine/lanes[7].taps[1].weights[519]_i_1_n_0
+    SLICE_X11Y69         FDRE                                         r  restore/engine/lanes[7].taps[1].weights_reg[519]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.419     4.747    restore/engine/sys
+    SLICE_X11Y69         FDRE                                         r  restore/engine/lanes[7].taps[1].weights_reg[519]/C
+                         clock pessimism             -0.496     4.251    
+                         clock uncertainty           -0.036     4.215    
+    SLICE_X11Y69         FDRE (Setup_fdre_C_D)        0.029     4.244    restore/engine/lanes[7].taps[1].weights_reg[519]
+  -------------------------------------------------------------------
+                         required time                          4.244    
+                         arrival time                          -3.961    
+  -------------------------------------------------------------------
+                         slack                                  0.283    
+
+Slack (MET) :             0.289ns  (required time - arrival time)
+  Source:                 restore/engine/bank[2].h1_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/top_q_reg[57]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.289ns  (logic 2.826ns (44.934%)  route 3.463ns (55.066%))
+  Logic Levels:           3  (LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.083ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.836ns = ( 4.830 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.241ns
+    Clock Pessimism Removal (CPR):    -0.489ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.593    -2.241    restore/engine/sys
+    RAMB36_X1Y4          RAMB36E1                                     r  restore/engine/bank[2].h1_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y4          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOBDO[25])
+                                                      2.454     0.213 r  restore/engine/bank[2].h1_reg/DOBDO[25]
+                         net (fo=3, routed)           2.285     2.497    restore/engine/bank[2].h1_q[57]
+    SLICE_X3Y24          LUT6 (Prop_lut6_I3_O)        0.124     2.621 r  restore/engine/top_q[57]_i_5/O
+                         net (fo=1, routed)           0.598     3.219    restore/engine/top_q[57]_i_5_n_0
+    SLICE_X3Y27          LUT5 (Prop_lut5_I0_O)        0.124     3.343 r  restore/engine/top_q[57]_i_2/O
+                         net (fo=1, routed)           0.580     3.924    restore/engine/top_q[57]_i_2_n_0
+    SLICE_X7Y29          LUT5 (Prop_lut5_I0_O)        0.124     4.048 r  restore/engine/top_q[57]_i_1/O
+                         net (fo=1, routed)           0.000     4.048    restore/engine/top_in[57]
+    SLICE_X7Y29          FDRE                                         r  restore/engine/top_q_reg[57]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.502     4.830    restore/engine/sys
+    SLICE_X7Y29          FDRE                                         r  restore/engine/top_q_reg[57]/C
+                         clock pessimism             -0.489     4.342    
+                         clock uncertainty           -0.036     4.306    
+    SLICE_X7Y29          FDRE (Setup_fdre_C_D)        0.031     4.337    restore/engine/top_q_reg[57]
+  -------------------------------------------------------------------
+                         required time                          4.337    
+                         arrival time                          -4.048    
+  -------------------------------------------------------------------
+                         slack                                  0.289    
+
+Slack (MET) :             0.300ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__8/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[3].taps[6].weights_reg[268]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.265ns  (logic 0.776ns (12.387%)  route 5.489ns (87.613%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.143ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.923ns = ( 4.744 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.276ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.558    -2.276    restore/engine/sys
+    SLICE_X26Y18         FDRE                                         r  restore/engine/asub_reg[2]_rep__8/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y18         FDRE (Prop_fdre_C_Q)         0.478    -1.798 r  restore/engine/asub_reg[2]_rep__8/Q
+                         net (fo=31, routed)          5.489     3.691    restore/engine/asub_reg[2]_rep__8_n_0
+    SLICE_X28Y76         LUT6 (Prop_lut6_I1_O)        0.298     3.989 r  restore/engine/lanes[3].taps[6].weights[268]_i_1/O
+                         net (fo=1, routed)           0.000     3.989    restore/engine/lanes[3].taps[6].weights_reg0[4]
+    SLICE_X28Y76         FDRE                                         r  restore/engine/lanes[3].taps[6].weights_reg[268]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.416     4.744    restore/engine/sys
+    SLICE_X28Y76         FDRE                                         r  restore/engine/lanes[3].taps[6].weights_reg[268]/C
+                         clock pessimism             -0.496     4.248    
+                         clock uncertainty           -0.036     4.212    
+    SLICE_X28Y76         FDRE (Setup_fdre_C_D)        0.077     4.289    restore/engine/lanes[3].taps[6].weights_reg[268]
+  -------------------------------------------------------------------
+                         required time                          4.289    
+                         arrival time                          -3.989    
+  -------------------------------------------------------------------
+                         slack                                  0.300    
+
+Slack (MET) :             0.304ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[5].taps[5].weights_reg[404]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.282ns  (logic 0.580ns (9.233%)  route 5.702ns (90.767%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.126ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.918ns = ( 4.749 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.288ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.546    -2.288    restore/engine/sys
+    SLICE_X21Y24         FDRE                                         r  restore/engine/asub_reg[2]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X21Y24         FDRE (Prop_fdre_C_Q)         0.456    -1.832 f  restore/engine/asub_reg[2]_rep__1/Q
+                         net (fo=31, routed)          5.702     3.870    restore/engine/asub_reg[2]_rep__1_n_0
+    SLICE_X30Y68         LUT6 (Prop_lut6_I2_O)        0.124     3.994 r  restore/engine/lanes[5].taps[5].weights[404]_i_1/O
+                         net (fo=1, routed)           0.000     3.994    restore/engine/lanes[5].taps[5].weights[404]_i_1_n_0
+    SLICE_X30Y68         FDRE                                         r  restore/engine/lanes[5].taps[5].weights_reg[404]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.421     4.749    restore/engine/sys
+    SLICE_X30Y68         FDRE                                         r  restore/engine/lanes[5].taps[5].weights_reg[404]/C
+                         clock pessimism             -0.496     4.253    
+                         clock uncertainty           -0.036     4.217    
+    SLICE_X30Y68         FDRE (Setup_fdre_C_D)        0.081     4.298    restore/engine/lanes[5].taps[5].weights_reg[404]
+  -------------------------------------------------------------------
+                         required time                          4.298    
+                         arrival time                          -3.994    
+  -------------------------------------------------------------------
+                         slack                                  0.304    
+
+Slack (MET) :             0.326ns  (required time - arrival time)
+  Source:                 restore/engine/bank[2].h1_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/top_q_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.236ns  (logic 2.826ns (45.319%)  route 3.410ns (54.681%))
+  Logic Levels:           3  (LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.147ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.900ns = ( 4.766 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.241ns
+    Clock Pessimism Removal (CPR):    -0.489ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.593    -2.241    restore/engine/sys
+    RAMB36_X1Y4          RAMB36E1                                     r  restore/engine/bank[2].h1_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y4          RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[14])
+                                                      2.454     0.213 r  restore/engine/bank[2].h1_reg/DOADO[14]
+                         net (fo=3, routed)           2.209     2.422    restore/engine/bank[2].h1_q[14]
+    SLICE_X4Y21          LUT6 (Prop_lut6_I3_O)        0.124     2.546 r  restore/engine/top_q[14]_i_4/O
+                         net (fo=1, routed)           0.161     2.707    restore/engine/top_q[14]_i_4_n_0
+    SLICE_X4Y21          LUT5 (Prop_lut5_I0_O)        0.124     2.831 r  restore/engine/top_q[14]_i_2/O
+                         net (fo=1, routed)           1.039     3.870    restore/engine/top_q[14]_i_2_n_0
+    SLICE_X14Y33         LUT5 (Prop_lut5_I0_O)        0.124     3.994 r  restore/engine/top_q[14]_i_1/O
+                         net (fo=1, routed)           0.000     3.994    restore/engine/top_in[14]
+    SLICE_X14Y33         FDRE                                         r  restore/engine/top_q_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.438     4.766    restore/engine/sys
+    SLICE_X14Y33         FDRE                                         r  restore/engine/top_q_reg[14]/C
+                         clock pessimism             -0.489     4.278    
+                         clock uncertainty           -0.036     4.242    
+    SLICE_X14Y33         FDRE (Setup_fdre_C_D)        0.079     4.321    restore/engine/top_q_reg[14]
+  -------------------------------------------------------------------
+                         required time                          4.321    
+                         arrival time                          -3.994    
+  -------------------------------------------------------------------
+                         slack                                  0.326    
+
+Slack (MET) :             0.330ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[5].taps[3].weights_reg[391]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.201ns  (logic 0.580ns (9.353%)  route 5.621ns (90.647%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.131ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.923ns = ( 4.744 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.288ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.546    -2.288    restore/engine/sys
+    SLICE_X21Y24         FDRE                                         r  restore/engine/asub_reg[2]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X21Y24         FDRE (Prop_fdre_C_Q)         0.456    -1.832 r  restore/engine/asub_reg[2]_rep__1/Q
+                         net (fo=31, routed)          5.621     3.789    restore/engine/asub_reg[2]_rep__1_n_0
+    SLICE_X29Y73         LUT6 (Prop_lut6_I3_O)        0.124     3.913 r  restore/engine/lanes[5].taps[3].weights[391]_i_1/O
+                         net (fo=1, routed)           0.000     3.913    restore/engine/lanes[5].taps[3].weights[391]_i_1_n_0
+    SLICE_X29Y73         FDRE                                         r  restore/engine/lanes[5].taps[3].weights_reg[391]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.416     4.744    restore/engine/sys
+    SLICE_X29Y73         FDRE                                         r  restore/engine/lanes[5].taps[3].weights_reg[391]/C
+                         clock pessimism             -0.496     4.248    
+                         clock uncertainty           -0.036     4.212    
+    SLICE_X29Y73         FDRE (Setup_fdre_C_D)        0.031     4.243    restore/engine/lanes[5].taps[3].weights_reg[391]
+  -------------------------------------------------------------------
+                         required time                          4.243    
+                         arrival time                          -3.913    
+  -------------------------------------------------------------------
+                         slack                                  0.330    
+
+Slack (MET) :             0.331ns  (required time - arrival time)
+  Source:                 restore/engine/asub_reg[2]_rep__9/C
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Destination:            restore/engine/lanes[5].taps[1].weights_reg[373]/D
+                            (rising edge-triggered cell FDRE clocked by g_pll_clock.pll_clk  {rise@0.000ns fall@3.333ns period=6.667ns})
+  Path Group:             g_pll_clock.pll_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.667ns  (g_pll_clock.pll_clk rise@6.667ns - g_pll_clock.pll_clk rise@0.000ns)
+  Data Path Delay:        6.201ns  (logic 0.642ns (10.353%)  route 5.559ns (89.647%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        -0.131ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.909ns = ( 4.758 - 6.667 ) 
+    Source Clock Delay      (SCD):    -2.274ns
+    Clock Pessimism Removal (CPR):    -0.496ns
+  Clock Uncertainty:      0.036ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.016ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      0.000     0.000 r  
+    B13                                               0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.465     1.465 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.253     2.718    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -8.302    -5.585 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.654    -3.930    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096    -3.834 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.560    -2.274    restore/engine/sys
+    SLICE_X26Y17         FDRE                                         r  restore/engine/asub_reg[2]_rep__9/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y17         FDRE (Prop_fdre_C_Q)         0.518    -1.756 r  restore/engine/asub_reg[2]_rep__9/Q
+                         net (fo=31, routed)          5.559     3.803    restore/engine/asub_reg[2]_rep__9_n_0
+    SLICE_X11Y56         LUT6 (Prop_lut6_I0_O)        0.124     3.927 r  restore/engine/lanes[5].taps[1].weights[373]_i_1/O
+                         net (fo=1, routed)           0.000     3.927    restore/engine/lanes[5].taps[1].weights[373]_i_1_n_0
+    SLICE_X11Y56         FDRE                                         r  restore/engine/lanes[5].taps[1].weights_reg[373]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock g_pll_clock.pll_clk rise edge)
+                                                      6.667     6.667 r  
+    B13                                               0.000     6.667 r  clk (IN)
+                         net (fo=0)                   0.000     6.667    clk
+    B13                  IBUF (Prop_ibuf_I_O)         1.394     8.061 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.181     9.242    clocks/clk_IBUF
+    PLLE2_ADV_X0Y1       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                     -7.581     1.661 r  clocks/g_pll_clock.u_pll/CLKOUT0
+                         net (fo=1, routed)           1.576     3.237    clocks/g_pll_clock.pll_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.328 r  clocks/g_pll_clock.u_core_buf/O
+                         net (fo=3601, routed)        1.430     4.758    restore/engine/sys
+    SLICE_X11Y56         FDRE                                         r  restore/engine/lanes[5].taps[1].weights_reg[373]/C
+                         clock pessimism             -0.496     4.262    
+                         clock uncertainty           -0.036     4.226    
+    SLICE_X11Y56         FDRE (Setup_fdre_C_D)        0.032     4.258    restore/engine/lanes[5].taps[1].weights_reg[373]
+  -------------------------------------------------------------------
+                         required time                          4.258    
+                         arrival time                          -3.927    
+  -------------------------------------------------------------------
+                         slack                                  0.331    
+
+
+
+

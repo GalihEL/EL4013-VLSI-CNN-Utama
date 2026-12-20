@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Sat Dec 19 20:26:23 2026
+| Host         : ZERO7-PC running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file hier.rpt
+| Design       : zero7_128_top
+| Device       : xc7s25csga225-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+|      Instance     |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+| zero7_128_top     |           (top) |       3232 |       2956 |       0 |  276 | 3165 |     16 |      0 |         72 |
+|   (zero7_128_top) |           (top) |         28 |         28 |       0 |    0 |  105 |      0 |      0 |          0 |
+|   restore         |    z128_restore |       3203 |       2927 |       0 |  276 | 3058 |     16 |      0 |         72 |
+|     (restore)     |    z128_restore |        822 |        626 |       0 |  196 |  611 |      4 |      0 |          0 |
+|     engine        |        z128_cnn |       2381 |       2301 |       0 |   80 | 2447 |     12 |      0 |         72 |
+|       (engine)    |        z128_cnn |       1488 |       1488 |       0 |    0 | 1608 |     12 |      0 |          0 |
+|       mac         | cnn_spatial_mac |        894 |        814 |       0 |   80 |  839 |      0 |      0 |         72 |
++-------------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

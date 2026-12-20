@@ -1,20 +1,48 @@
-# EL4013 CNN FPGA - proyek Utama
+# ZERO7 | Restorasi citra 128 × 128
 
-Repo ini mengumpulkan artefak proyek CNN dua mode Utama dan hasil board yang relevan.
+Proyek EL4013 VLSI untuk [LSI Design Contest 2027, Class 2 Level 3](https://www.lsi-contest.com/shiyou_1e.html). FPGA Spartan-7 XC7S25CSGA225-1 menjalankan CNN residual INT8 dengan tiga konvolusi 3 × 3 dan kanal 1 → 8 → 8 → 1. Mode 0 mengurangi noise. Mode 1 menangani motion blur dengan atau tanpa noise.
 
-## Isi
+**Mulai demo SPI pada clock inti 125 MHz dan SCLK 1 MHz.** Uji mandiri pada ZERO7 fisik lulus di 100, 125 dan 150 MHz. Uji transfer gambar dari Pico H ke FPGA fisik masih belum dilakukan.
 
-- `el4013-source-and-evidence.zip` — sumber proyek dan bukti verifikasi yang dikemas dari workspace.
-- `board-pynq/Utama_PYNQ_Z1_50MHz.zip` — overlay PYNQ-Z1 Utama 50 MHz, notebook demo, data fixture, dan petunjuk.
-- `board-pynq/Utama_flowers60_60_frames.zip` — rekaman hasil uji fisik PYNQ-Z1 untuk 60 frame, termasuk capture, tabel, dan laporan transfer.
-- `board-pynq/reports/` — catatan build, timing, penggunaan resource, dan DRC untuk overlay PYNQ-Z1.
-- `board-zero7/` — bitstream dan laporan post-route ZERO7 XC7S25 50 MHz. Ini bukti implementasi Vivado, bukan pengujian fisik di board ZERO7.
-- `UAS_Utama.pdf` dan `UAS_Utama.pptx` — slide presentasi Utama.
+![Peta aliran gambar ZERO7](ZERO7_PETA/docs/evidence/screen0.png)
 
-## Catatan pengujian
+## Mulai dari sini
 
-Hasil 60 frame direkam pada PYNQ-Z1. Paket ZERO7 berisi bitstream dan laporan hasil implementasi Vivado. Keduanya memakai chip dan jalur board yang berbeda.
+| Tujuan | Berkas |
+|---|---|
+| Memahami blok dari SPI sampai DSP | [Peta interaktif](ZERO7_PETA/Peta_ZERO7.html) · [Cara membuka checkpoint Vivado](ZERO7_PETA/README.md) |
+| Menelusuri perhitungan piksel | [Tutorial FULL](zero7_full_piksel.html) · [Algoritma dan pengujian kualitas](ZERO7_128_OPT/docs/ALGORITMA.md) |
+| Memuat uji mandiri tanpa Pico | [Wiring HS3](ZERO7_TEST/README.md) · [Skrip dan prosedur](ZERO7_TEST/UJI_FISIK.md) · [Grafik JTAG](ZERO7_TEST/docs/evidence/ZERO7_uji_fisik.html) |
+| Mengirim gambar dengan Pico H | [Panduan bagian C](ZERO7_TEST/README.md#c-opsional-kirim-dan-baca-gambar-dengan-raspberry-pi-pico-h) · [Bitstream SPI 125 MHz](ZERO7_TEST/pico/spi_125MHz.bit) |
+| Melihat desain utama | [RTL](ZERO7_128_OPT/hw_rtl/rtl) · [Testbench](ZERO7_128_OPT/hw_rtl/tb) · [Bobot FULL](ZERO7_128_OPT/weights) · [Reproduksi](ZERO7_128_OPT/docs/REPRODUKSI.md) |
+| Melatih ulang | [Notebook Colab](ZERO7_128.ipynb) · [Kode pelatihan](ZERO7_128_OPT/sw/train.py) |
 
-## Penggunaan
+Unduh repository melalui **Code → Download ZIP**, ekstrak, lalu buka HTML secara lokal. Notebook memakai profil FULL dengan batch 24 dan 12.000 langkah. Profil VERIFY di notebook menggunakan bobot pilot yang tertanam untuk pemeriksaan awal. Untuk mereproduksi hasil implementasi akhir, pakai bobot di ZERO7_128_OPT dan skrip verifikasi di bawah.
 
-Ekstrak `board-pynq/Utama_PYNQ_Z1_50MHz.zip` pada PYNQ-Z1, lalu ikuti `MULAI.txt` dan notebook di dalam paket. Bitstream ZERO7 hanya ditujukan untuk board ZERO7 yang cocok.
+## Bukti pengujian
+
+| Clock inti nominal | Setup uji mandiri | Hasil JTAG pada board | Setup SPI setelah routing | Hold SPI |
+|---|---:|---|---:|---:|
+| 100 MHz | +1,250 ns | PASS · 422 sampel | +3,550 ns | +0,050 ns |
+| 125 MHz | +1,337 ns | PASS · 407 sampel | +1,550 ns | +0,050 ns |
+| 150 MHz | +0,003 ns | PASS · 411 sampel | +0,216 ns | +0,050 ns |
+
+Setiap uji mandiri memeriksa dua citra sintetis dengan total 32.768 piksel di FPGA. JTAG SAMPLE merekam keluaran D5 dan D6 selama sekitar 12 detik per konfigurasi. [Data mentah dan ringkasan](ZERO7_TEST/docs/evidence) tersedia untuk diperiksa. Durasi ini belum membuktikan ketahanan jangka panjang atau Fmax absolut. Uji mandiri 125 dan 150 MHz memiliki peringatan PLBUFGOPT-1 terkait buffer clock berantai. Implementasi 100 MHz memakai routing berbeda.
+
+Desain SPI memakai 3.232 LUT, 3.165 FF, 16 BRAM36 dan 72 DSP. [Hierarki Vivado](ZERO7_PETA/fpga/reports/hier.rpt) dan [sapuan PLL](ZERO7_128_OPT/fpga/reports/final_m45_d6_phys/sweep.tsv) menunjukkan hasil pada satu routing. Pemeriksaan timing internal tidak mencakup delay eksternal SPI. Latensi dari piksel masuk terakhir sampai hasil pertama adalah 185.231 siklus dalam simulasi, sekitar 1,482 ms pada 125 MHz. Transfer SPI 1 MHz untuk data dan status memerlukan sedikitnya 262,32 ms, di luar jeda dan overhead host.
+
+## Verifikasi luring
+
+Jalankan dari akar repository dengan Python 3.11 atau lebih baru.
+
+~~~bash
+python verify_release.py
+~~~
+
+Pemeriksaan ini memvalidasi bobot, data simulasi, hash bitstream dan rekaman JTAG yang disimpan. Perintah ini tidak memprogram board. Untuk membangun ulang, ikuti panduan masing-masing folder. Desain SPI dan uji mandiri mempunyai top module berbeda dan harus dibangun secara terpisah.
+
+## Referensi dan kontribusi
+
+Pengembangan melanjutkan proyek tim EL4013 dan latihan Tugas 9. Pelatihan menggunakan [DIV2K](https://data.vision.ee.ethz.ch/cvl/DIV2K/) dan inisialisasi dari eksperimen Flowers102. Lihat [kajian literatur](ZERO7_128_OPT/docs/prior_art.md) untuk dasar algoritma. Pin dan target mengikuti dokumen panitia. AI membantu pengembangan kode, analisis, dokumentasi dan otomasi pengujian. Tim bertanggung jawab atas verifikasi dan pelaporan hasil.
+
+Nama host dan jalur pengguna pada laporan teks disamarkan untuk publikasi. Hash berkas publik yang terpengaruh dihitung ulang. Ringkasan JTAG memakai penanda log tanpa nomor seri. Hash log asli tetap disimpan sebagai referensi.

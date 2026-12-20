@@ -1,0 +1,32 @@
+{
+  "variant": "final",
+  "mult": 45,
+  "divide": 6,
+  "mhz": 150.0,
+  "directive": "phys",
+  "inputs": {
+    "board.xdc": "84fae141516b4e242cc6fcefc75dc2f0c32b10338ae7e4453b751536ee8b8e6b",
+    "route.tcl": "ee0320434bef8be3efd02e74acec316fb50e3b485169d2a3c238e8ca5e10abf9",
+    "sweep.tcl": "74f6adc3d37f5e447c0bea30af933ef9a67617952ddf4463a15bcb74b7484c8c",
+    "rtl/cnn_spatial_mac.v": "0b1d7858d083efb5e90b5fe259e7891f741e28ca29ddc5465b50d5fd8e87e23d",
+    "rtl/z128_cnn.v": "4c89aaada06147eff42f6f8df0eb321feffeb6533d153f42b6fc59c6d7bf4451",
+    "rtl/z128_noise_bin.sv": "eaeb8f0cea8726ca0e264738fdb337473fb58109bebc8bc1d4b56aeeb0deb944",
+    "rtl/z128_restore.sv": "42e6c84cff501b00cbceb628785007dcbe23f935e6fec5dfe275620ed2b1e76b",
+    "rtl/zero7_128_top.sv": "fe387473c7a43f1bc07dd4f328909bd6a6622cc18b1bf00c49174312d5692fcc",
+    "rtl/zero7_clocking.v": "a092e6be34fb20ce329f7c5d87fae8e37994c1768c5f029cef328f32db39349e",
+    "weights/mode0_denoise_b1.mem": "862644c7808f3947393ec8fb7eb8fa3fd4846c90e8cb69e83447cdafcad88186",
+    "weights/mode0_denoise_b2.mem": "e6cadf072283f1a20b3a8d3a683767ccb6d20da1858a084a7c7b03d3364b8f13",
+    "weights/mode0_denoise_b3.mem": "827b3f6a90438916694068d5d802fbb16c2fb0e0e892210a14a3eefe300cb635",
+    "weights/mode0_denoise_w1.mem": "185d0bd4f3086fcab87ea53d3b27856ca8ae4bc6d5c31e265dbc3241afddeb64",
+    "weights/mode0_denoise_w2.mem": "912c07b6826d08f247d603549fcdce73b570a924c9f11e74c910187f9d4ec4ee",
+    "weights/mode0_denoise_w3.mem": "bb12addaa2a1aa680671d64a74cd6e4acb9274f3d576248195fa0e2db8fc72e1",
+    "weights/mode1_deblur_b1.mem": "822488218708764fd9fb8a1ccb4050992a62cd28625a1a26d4233ea37e63291d",
+    "weights/mode1_deblur_b2.mem": "b31da9f2e86fb3a1cb8f6743e5ef9c53feb943df56f2c46d253107d989266588",
+    "weights/mode1_deblur_b3.mem": "9171dae6b00677672dda04929e35f88baf5476d991b0928867c3e0f007df9257",
+    "weights/mode1_deblur_w1.mem": "ee84a47154545295c62839654e1b0441a54d87d8ab85a31a8904d56aab12c0cf",
+    "weights/mode1_deblur_w2.mem": "5795ae4944a4682e773bcbdf29074635800387f6829d1d8bae60f56c68623a50",
+    "weights/mode1_deblur_w3.mem": "d793971110da8a5f63b5c5cde181f70b0b1723f109e2bdfb8c5ad1a68e623f46"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 1043.3
+}

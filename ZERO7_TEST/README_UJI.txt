@@ -1,0 +1,1 @@
+Buka UJI_FISIK.md dan docs/evidence/ZERO7_uji_fisik.html. Catatan Vivado untuk pengukuran fisik disertakan sebagai markers.txt tanpa nomor seri. Hash log di result.json merujuk log asli di komputer uji.
