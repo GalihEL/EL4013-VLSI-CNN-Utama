@@ -1,0 +1,19 @@
+{
+  "0": {
+    "name": "guard",
+    "alpha_quarters": [
+      4
+    ]
+  },
+  "1": {
+    "name": "balance900",
+    "local": [
+      4,
+      4,
+      0
+    ],
+    "detail": "belt",
+    "select": "max_abs_adjacent_row_sum_difference_after_FIR <= 5938 selects belt and joint noise bin. Otherwise balance900 with K bias.",
+    "threshold": 5938
+  }
+}

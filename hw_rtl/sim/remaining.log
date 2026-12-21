@@ -1,0 +1,9 @@
+PASS case=3 spi_half_ns=103 core_half_ps=4000 wait_cycles=185205 exact=16384 chunks=8+8 abort=ok status_crc=ok
+PASS case=4 spi_half_ns=103 core_half_ps=4000 wait_cycles=185204 exact=16384 chunks=8+8 abort=ok status_crc=ok
+PASS case=5 spi_half_ns=103 core_half_ps=4000 wait_cycles=185204 exact=16384 chunks=8+8 abort=ok status_crc=ok
+PASS case=6 spi_half_ns=103 core_half_ps=4000 wait_cycles=185204 exact=16384 chunks=8+8 abort=ok status_crc=ok
+PASS case=7 spi_half_ns=103 core_half_ps=4000 wait_cycles=185204 exact=16384 chunks=8+8 abort=ok status_crc=ok
+- hw_rtl/tb/tb_spi.sv:87: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 278ms; walltime 98.591 s; speed 2.824 ms/s
+- Verilator: cpu 98.338 s on 1 threads; alloced 57 MB

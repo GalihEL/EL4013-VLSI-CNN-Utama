@@ -1,7 +1,0 @@
-part	xc7s25csga225-1
-tool	2026.2
-wns	0.216
-whs	0.050
-clock:CLK20M	50.000
-clock:g_pll_clock.clkfb_unbuffered	50.000
-clock:g_pll_clock.pll_clk	6.667

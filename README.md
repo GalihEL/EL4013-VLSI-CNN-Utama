@@ -1,48 +1,65 @@
-# ZERO7 | Restorasi citra 128 × 128
+# ZERO7 V3F · Restorasi citra EL sel surya
 
-Proyek EL4013 VLSI untuk [LSI Design Contest 2027, Class 2 Level 3](https://www.lsi-contest.com/shiyou_1e.html). FPGA Spartan-7 XC7S25CSGA225-1 menjalankan CNN residual INT8 dengan tiga konvolusi 3 × 3 dan kanal 1 → 8 → 8 → 1. Mode 0 mengurangi noise. Mode 1 menangani motion blur dengan atau tanpa noise.
+EL4013 VLSI · LSI Design Contest 2027 · Class 2 Level 3
 
-**Mulai demo SPI pada clock inti 125 MHz dan SCLK 1 MHz.** Uji mandiri pada ZERO7 fisik lulus di 100, 125 dan 150 MHz. Uji transfer gambar dari Pico H ke FPGA fisik masih belum dilakukan.
+**[Unduh laporan HTML interaktif](https://raw.githubusercontent.com/GalihEL/EL4013-VLSI-CNN-Utama/main/Laporan.html)** atau unduh [ZIP proyek](https://github.com/GalihEL/EL4013-VLSI-CNN-Utama/archive/refs/heads/main.zip), ekstrak dan buka [Laporan.html](Laporan.html) di browser. Galeri publik memakai citra ELPV. Tabel pembanding, kegagalan per gambar, ekspor CSV, hasil deteksi, serta laporan Vivado tersedia offline.
 
-![Peta aliran gambar ZERO7](ZERO7_PETA/docs/evidence/screen0.png)
+## Desain final
 
-## Mulai dari sini
+Satu sel EL berukuran 128 × 128 grayscale 8 bit masuk lewat SPI. Mode diam melakukan denoising. Mode bergerak menangani blur horizontal K5, K7 atau K9 dan noise. Host memasok profil. FIR simetris 15 tap memakai empat DSP. Statistik antarbaris memilih bank bobot untuk satu CNN residual INT8 tiga lapis 3 × 3 dengan 72 DSP. V3F menyaring SCLK dan CS memakai lima sampel berurutan.
 
-| Tujuan | Berkas |
+| Pengukuran | Hasil |
 |---|---|
-| Memahami blok dari SPI sampai DSP | [Peta interaktif](ZERO7_PETA/Peta_ZERO7.html) · [Cara membuka checkpoint Vivado](ZERO7_PETA/README.md) |
-| Menelusuri perhitungan piksel | [Tutorial FULL](zero7_full_piksel.html) · [Algoritma dan pengujian kualitas](ZERO7_128_OPT/docs/ALGORITMA.md) |
-| Memuat uji mandiri tanpa Pico | [Wiring HS3](ZERO7_TEST/README.md) · [Skrip dan prosedur](ZERO7_TEST/UJI_FISIK.md) · [Grafik JTAG](ZERO7_TEST/docs/evidence/ZERO7_uji_fisik.html) |
-| Mengirim gambar dengan Pico H | [Panduan bagian C](ZERO7_TEST/README.md#c-opsional-kirim-dan-baca-gambar-dengan-raspberry-pi-pico-h) · [Bitstream SPI 125 MHz](ZERO7_TEST/pico/spi_125MHz.bit) |
-| Melihat desain utama | [RTL](ZERO7_128_OPT/hw_rtl/rtl) · [Testbench](ZERO7_128_OPT/hw_rtl/tb) · [Bobot FULL](ZERO7_128_OPT/weights) · [Reproduksi](ZERO7_128_OPT/docs/REPRODUKSI.md) |
-| Melatih ulang | [Notebook Colab](ZERO7_128.ipynb) · [Kode pelatihan](ZERO7_128_OPT/sw/train.py) |
+| Target dan top | xc7s25csga225-1 · el_spi_top |
+| Clock | 20 MHz → 125 MHz |
+| LUT · FF · BRAM36 · DSP | 3.716 · 3.173 · 20 · 76 |
+| WNS setup · WHS hold | +0,515 ns · +0,054 ns |
+| SPI eksternal dengan PIO | 32/32 transaksi, 8 vektor unik, 0 dari 524.288 piksel berbeda |
+| Durasi rata-rata transaksi Pico | 992,72 ms, tanpa USB dan deteksi di PC |
 
-Unduh repository melalui **Code → Download ZIP**, ekstrak, lalu buka HTML secara lokal. Notebook memakai profil FULL dengan batch 24 dan 12.000 langkah. Profil VERIFY di notebook menggunakan bobot pilot yang tertanam untuk pemeriksaan awal. Untuk mereproduksi hasil implementasi akhir, pakai bobot di ZERO7_128_OPT dan skrip verifikasi di bawah.
+Hasil berasal dari dua sesi dengan konfigurasi terpilih setelah percobaan SPI standar gagal. Frekuensi burst nominal 1 MHz belum diukur dengan osiloskop. Ada satu peringatan DPIP-1 pada input DSP FIR. Dalam evaluasi software, PSNR turun terhadap input pada 472 dari 6.340 pasangan. Deteksi retak masih eksploratif. Degradasi dihasilkan secara sintetis. Angka daya dan sweep V3 pada laporan adalah data pembanding.
 
-## Bukti pengujian
+## Verifikasi tanpa board
 
-| Clock inti nominal | Setup uji mandiri | Hasil JTAG pada board | Setup SPI setelah routing | Hold SPI |
-|---|---:|---|---:|---:|
-| 100 MHz | +1,250 ns | PASS · 422 sampel | +3,550 ns | +0,050 ns |
-| 125 MHz | +1,337 ns | PASS · 407 sampel | +1,550 ns | +0,050 ns |
-| 150 MHz | +0,003 ns | PASS · 411 sampel | +0,216 ns | +0,050 ns |
+Dari direktori utama, gunakan Python 3.11 atau lebih baru.
 
-Setiap uji mandiri memeriksa dua citra sintetis dengan total 32.768 piksel di FPGA. JTAG SAMPLE merekam keluaran D5 dan D6 selama sekitar 12 detik per konfigurasi. [Data mentah dan ringkasan](ZERO7_TEST/docs/evidence) tersedia untuk diperiksa. Durasi ini belum membuktikan ketahanan jangka panjang atau Fmax absolut. Uji mandiri 125 dan 150 MHz memiliki peringatan PLBUFGOPT-1 terkait buffer clock berantai. Implementasi 100 MHz memakai routing berbeda.
-
-Desain SPI memakai 3.232 LUT, 3.165 FF, 16 BRAM36 dan 72 DSP. [Hierarki Vivado](ZERO7_PETA/fpga/reports/hier.rpt) dan [sapuan PLL](ZERO7_128_OPT/fpga/reports/final_m45_d6_phys/sweep.tsv) menunjukkan hasil pada satu routing. Pemeriksaan timing internal tidak mencakup delay eksternal SPI. Latensi dari piksel masuk terakhir sampai hasil pertama adalah 185.231 siklus dalam simulasi, sekitar 1,482 ms pada 125 MHz. Transfer SPI 1 MHz untuk data dan status memerlukan sedikitnya 262,32 ms, di luar jeda dan overhead host.
-
-## Verifikasi luring
-
-Jalankan dari akar repository dengan Python 3.11 atau lebih baru.
-
-~~~bash
-python verify_release.py
+~~~sh
+python -m pip install numpy
+python -B verify.py
 ~~~
 
-Pemeriksaan ini memvalidasi bobot, data simulasi, hash bitstream dan rekaman JTAG yang disimpan. Perintah ini tidak memprogram board. Untuk membangun ulang, ikuti panduan masing-masing folder. Desain SPI dan uji mandiri mempunyai top module berbeda dan harus dibangun secara terpisah.
+Skrip menghitung ulang [referensi integer](sw/reference.py), memeriksa [log RTL](hw_rtl/sim), membandingkan setiap byte hasil [dua sesi Pico](docs/evidence) dan memeriksa laporan timing, routing serta SHA-256 bitstream. Status external_spi_tested dalam installed_v3f.json dicatat saat boot, sebelum kedua sesi.
 
-## Referensi dan kontribusi
+## Simulasi dan implementasi
 
-Pengembangan melanjutkan proyek tim EL4013 dan latihan Tugas 9. Pelatihan menggunakan [DIV2K](https://data.vision.ee.ethz.ch/cvl/DIV2K/) dan inisialisasi dari eksperimen Flowers102. Lihat [kajian literatur](ZERO7_128_OPT/docs/prior_art.md) untuk dasar algoritma. Pin dan target mengikuti dokumen panitia. AI membantu pengembangan kode, analisis, dokumentasi dan otomasi pengujian. Tim bertanggung jawab atas verifikasi dan pelaporan hasil.
+- Untuk simulasi ulang gunakan Bash, Verilator 5.032, make dan kompiler C++. Jalankan **bash sim.sh**. Testbench menyisipkan gangguan pendek pada SCLK dan CS. Hasil baru disimpan di build/.
+- Untuk implementasi ulang gunakan terminal Vivado 2026.2 di Windows dengan dukungan Spartan-7. Jalankan **vivado -mode batch -source fpga/build.tcl** dari root. Hasil baru ditulis ke build/. Laporan [sintesis](fpga/reports/synth.rpt), [utilisasi](fpga/reports/util.rpt), [timing](fpga/reports/timing.rpt) dan [bitstream teruji](fpga/v3f_spi_125.bit) disimpan terpisah.
+- RTL ada di [hw_rtl/rtl](hw_rtl/rtl). Bobot final, koefisien dan vektor tersedia di weights/, gold/ dan vectors/. Arsip ini mencakup inferensi dan verifikasi. Eksperimen pelatihan terdahulu tidak disertakan.
 
-Nama host dan jalur pengguna pada laporan teks disamarkan untuk publikasi. Hash berkas publik yang terpengaruh dihitung ulang. Ringkasan JTAG memakai penanda log tanpa nomor seri. Hash log asli tetap disimpan sebagai referensi.
+## Pico H dan ZERO7
+
+Untuk pengujian eksternal, pastikan ZERO7 sudah menjalankan bitstream V3F. Konfigurasi SRAM hilang saat daya dilepas. Jika harus menukar kabel, gunakan board dengan boot mandiri yang sudah diverifikasi. Matikan kedua perangkat sebelum mengubah kabel. Pasang ground bersama dan gunakan daya terpisah. Jangan menghubungkan pin daya antarboard. Konfirmasi orientasi header memakai [dokumen ZERO7 dan XDC resmi](https://www.lsi-contest.com/shiyou_1e.html) serta [pinout Pico H](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf).
+
+| Sinyal | Pico H | Pin fisik Pico | J6 ZERO7 |
+|---|---|---:|---:|
+| GND | GND | 23 | 25 |
+| SCLK | GP18 | 24 | 23 |
+| MOSI | GP19 | 25 | 19 |
+| MISO | GP16 | 21 | 21 |
+| CS | GP17 | 22 | 24 |
+| READY | GP20 | 26 | 15 |
+
+Gunakan Pico RP2040 125 MHz dengan MicroPython, GP20 sebagai input dan tanpa program startup yang menggerakkan pin READY. Ganti COM6 sesuai perangkat. Jalankan satu ulangan dahulu. Tiga ulangan berikutnya bersifat opsional.
+
+~~~sh
+python -m pip install mpremote pyserial
+python -m mpremote connect list
+python -B sw/pio_bench.py --port COM6 --repeats 1
+python -B sw/pio_bench.py --port COM6 --repeats 3
+~~~
+
+Skrip PIO dijalankan sementara melalui mpremote. Folder docs/evidence/pio_* menampung log dan keluaran baru. Berkas outN_J berisi 16.384 byte urutan per baris. Vektor 0–3 dan 4–7 masing-masing mewakili satu sel dalam urutan diam, K7, K5 dan K9.
+
+## Atribusi
+
+RTL dan software dikembangkan tim EL4013 dengan dukungan AI untuk kode, analisis dan dokumentasi. Vektor uji dan galeri berasal dari [ELPV oleh Buerhop-Lutz, Deitsch dkk.](https://github.com/zae-bayern/elpv-dataset). Citra diubah ukurannya, diberi gangguan dan direstorasi. Turunan tersebut mengikuti [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Data pembanding berasal dari [MSPS](https://zenodo.org/records/21549573), [E-SCDD](https://huggingface.co/datasets/snt-ubix/escdd) dan [PVEL-AD Expanding](https://huggingface.co/datasets/MisakaMikoto128/PVELAD2021_Expanding).

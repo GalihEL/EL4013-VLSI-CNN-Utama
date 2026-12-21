@@ -1,5 +1,3 @@
-* -text
+* text=auto eol=lf
 *.bit binary
-*.dcp binary
-*.pt binary
-*.png binary
+docs/evidence/run*/out* binary

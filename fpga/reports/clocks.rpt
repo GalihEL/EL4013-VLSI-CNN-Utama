@@ -1,0 +1,60 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Tue Dec 22 05:42:54 2026
+| Host : local
+| Command      : report_clocks -file reports/clocks.rpt
+| Design       : el_spi_top
+| Device       : 7s25-csga225
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                         Period(ns)  Waveform(ns)    Attributes  Sources
+CLK20M                        50.000      {0.000 25.000}  P           {clk}
+g_pll_clock.clkfb_unbuffered  50.000      {0.000 25.000}  P,G,A       {clocks/g_pll_clock.u_pll/CLKFBOUT}
+g_pll_clock.pll_clk           8.000       {0.000 4.000}   P,G,A       {clocks/g_pll_clock.u_pll/CLKOUT0}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : g_pll_clock.clkfb_unbuffered
+Master Source       : clocks/g_pll_clock.u_pll/CLKIN1
+Master Clock        : CLK20M
+Multiply By         : 1
+Generated Sources   : {clocks/g_pll_clock.u_pll/CLKFBOUT}
+
+Generated Clock     : g_pll_clock.pll_clk
+Master Source       : clocks/g_pll_clock.u_pll/CLKIN1
+Master Clock        : CLK20M
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -21.000 -42.000}
+Generated Sources   : {clocks/g_pll_clock.u_pll/CLKOUT0}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

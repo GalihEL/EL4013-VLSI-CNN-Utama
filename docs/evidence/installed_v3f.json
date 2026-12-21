@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "pre_sha256": "80c549249c907577ebafe7d2cb60ad209a25a37123aac28c5ad23d0d41b0da3c",
+  "post_sha256": "feebe14ec23cc1d2eec379e6ff1b4d2a0b2991c17001c41ff3e47dea75c3fc8c",
+  "bytes": 4194304,
+  "clock_mhz": 125,
+  "boot_from_flash": true,
+  "external_spi_tested": false
+}

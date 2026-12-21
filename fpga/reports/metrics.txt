@@ -1,0 +1,1 @@
+part=xc7s25csga225-1 top=el_spi_top variant=spi MHz=125 tool=2026.2 WNS=0.515 WHS=0.054 DSP=76

@@ -1,7 +1,0 @@
-set_property -dict {PACKAGE_PIN B13 IOSTANDARD LVCMOS33} [get_ports clk]
-create_clock -name CLK20M -period 50.000 [get_ports clk]
-set_property -dict {PACKAGE_PIN R3 IOSTANDARD LVCMOS33} [get_ports led_left]
-set_property -dict {PACKAGE_PIN R2 IOSTANDARD LVCMOS33} [get_ports led_right]
-set_false_path -to [get_ports {led_left led_right}]
-set_property CFGBVS VCCO [current_design]
-set_property CONFIG_VOLTAGE 3.3 [current_design]
