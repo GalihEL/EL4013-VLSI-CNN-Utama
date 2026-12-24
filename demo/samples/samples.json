@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "cell": "241",
+    "title": "Gradien gelap",
+    "k": 1,
+    "sigma": 18
+  },
+  {
+    "id": 2,
+    "cell": "242",
+    "title": "Garis diagonal",
+    "k": 7,
+    "sigma": 9
+  },
+  {
+    "id": 3,
+    "cell": "1161",
+    "title": "Tepi sel",
+    "k": 5,
+    "sigma": 9
+  },
+  {
+    "id": 4,
+    "cell": "876",
+    "title": "Batas terang",
+    "k": 9,
+    "sigma": 9
+  },
+  {
+    "id": 5,
+    "cell": "276",
+    "title": "Tekstur rapat",
+    "k": 1,
+    "sigma": 18
+  }
+]

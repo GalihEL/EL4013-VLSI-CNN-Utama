@@ -1,31 +1,47 @@
-# Uji ulang V3F dengan Pico H
+# Uji ZERO7 V3F · Pico H · SPI 2 MHz
 
-Gunakan repositori final pada branch main. ZERO7 milik tim sudah memuat V3F 125 MHz dari flash. JTAG tidak diperlukan. Jangan tulis ulang flash. Jika sudah tersambung dan berjalan, mulai dari langkah 3.
+## A. Koneksi satu kabel USB data
 
-1. Saat kedua papan tanpa daya, cocokkan tabel pada README. Pico GP16, GP17, GP18, GP19, GP20 dan GND masing-masing ke J6 fisik 21, 24, 23, 19, 15 dan 25. Kedua papan memiliki catu sendiri. Jangan hubungkan pin daya antarboard. GP20 harus tetap input. Jangan menjalankan fast_bridge.py lama saat terhubung.
-2. Beri daya ZERO7 lewat jack yang sudah diuji. Hubungkan Pico ke USB data laptop. Tutup aplikasi yang memegang port serial Pico.
-3. Buka PowerShell di root proyek. Gunakan Python virtual environment yang sudah terpasang pada laptop tim. Untuk komputer baru, buat venv dan instal mpremote==1.29.0, pyserial dan numpy. Pico memakai MicroPython RP2040 1.29.0 pada 125 MHz.
-4. Jalankan setiap perintah terpisah. Periksa tepat satu Pico terdeteksi. Mulai 1 MHz dan hentikan jika ada error. Uji 2 MHz setelah semua vektor 1 MHz lulus.
+Gunakan ZERO7 yang sudah terprogram V3F. Tidak perlu memasang JTAG. Matikan daya kedua perangkat sebelum menyentuh jumper. Gunakan ground bersama, catu terpisah dan logika 3,3 V. Jangan hubungkan pin suplai antarboard. Pastikan tanda kontak 1 serta sisi ganjil J6 terlihat. Nomor fisik berbeda dari nomor GPIO. [Dokumen ZERO7](https://www.lsi-contest.com/shiyou_1e.html) dan [pinout Pico](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf).
+
+| Fungsi | Pico | Pin fisik Pico | J6 ZERO7 |
+|---|---|---:|---:|
+| Ground | GND | 23 | 25 |
+| Clock | GP18 | 24 | 23 |
+| Kirim ke FPGA | GP19 | 25 | 19 |
+| Terima dari FPGA | GP16 | 21 | 21 |
+| Pilih FPGA | GP17 | 22 | 24 |
+| Hasil siap | GP20 | 26 | 15 |
+
+Pertahankan MISO pendek dan kabel panjang di READY. Gunakan Pico H MicroPython 1.29.0 pada 125 MHz. GP20 harus menjadi input. Jangan menjalankan program lain yang menggerakkan GP20. Nyalakan ZERO7 lewat jack yang sesuai dan Pico dari USB laptop. Tutup Thonny dan program serial lain.
+
+## B. Langkah demonstrasi
+
+1. Ekstrak ZIP terbaru. Jalankan START_DEMO.cmd dari folder yang memuat README.md. Tetap buka terminal dan pilih http://127.0.0.1:8765.
+2. Periksa USB menampilkan satu port, misalnya COM6. Pilih ZERO7 live · SPI 2 MHz. Tekan Full screen.
+3. Pilih 01 Dark gradient dan tekan Process image. Panel kiri adalah masukan, tengah hasil dari FPGA, kanan citra acuan. Acuan tidak dikirim ke FPGA. Angka dB lebih tinggi berarti galat kuadrat lebih kecil.
+4. Periksa CRC OK dan nol selisih. Catat Pico transaction, USB + Pico dan Click to display secara terpisah. Jangan menjumlahkan tiga angka itu. Permintaan pertama membuka koneksi. Ulangi satu kali jika ingin mengukur setelah koneksi siap.
+5. Pilih 02 Diagonal lines untuk K7, 03 Cell edge untuk K5, 04 Bright boundary untuk K9, dan 05 Fine texture untuk denoising. Run all five memberi jeda 2,2 detik sesudah timer selesai agar hasil terbaca. Fitur ini tidak mengukur FPS video kontinu.
+6. Save PNG mengunduh gambar. Setiap hasil hardware yang lolos juga disimpan di demo/runs dalam output.png dan metrics.json. Software only ditujukan untuk belajar tanpa perangkat. Mode langsung tidak diam-diam mengganti hasil error dengan keluaran CPU.
+7. Tekan Ctrl+C di terminal setelah selesai. Matikan kedua perangkat sebelum melepas jumper.
+
+## C. Pengukuran terpisah tanpa browser
+
+Hentikan server terlebih dahulu. Dari folder proyek, jalankan di PowerShell setelah langkah B1 menyiapkan lingkungan Python.
 
 ~~~powershell
 $py = Join-Path $env:LOCALAPPDATA 'ZERO7_Pico/venv/Scripts/python.exe'
 & $py -m mpremote connect list
 & $py -B verify.py
-& $py -B sw/spi_bench.py --mode dma --mhz 1
 & $py -B sw/spi_bench.py --mode dma --mhz 2 --repeat 3
 ~~~
 
-5. Untuk perbandingan, jalankan perintah berikut dengan protokol USB yang sama.
+Periksa 24 baris lengkap. Urutannya adalah nomor vektor, ulangan, waktu Pico dan PC dalam ms, status ditambah dua CRC, serta jumlah piksel berbeda. Nilai terakhir harus nol. Folder docs/evidence/spi_angka menyimpan timing.json dan output biner. Setiap outN_J adalah 128 × 128 byte tanpa header. File browser.json berisi urutan mode, sampel, dB masuk, dB keluar, perubahan, waktu layar, PC dan Pico. Baris cpu adalah verifikasi offline.
 
-~~~powershell
-& $py -B sw/spi_bench.py --mode pio --mhz 1
-~~~
+## D. Jika gagal
 
-6. Setiap baris terminal mencantumkan indeks vektor, ulangan, milidetik Pico, milidetik PC, status beserta CRC dan jumlah piksel berbeda. Terima hasil hanya jika proses berakhir dengan kode 0, semua delapan vektor per ulangan lengkap, status A4/A5 serta CRC input dan output benar, dan jumlah piksel berbeda nol. Simpan folder docs/evidence/spi_angka yang dicetak saat mulai. Isinya timing.json dan frame biner outN_J. Jangan menghitung run yang berhenti di tengah sebagai lulus.
-7. Bila ada timeout, simpan pesan error. Tutup proses serial lain dan uji lagi pada 1 MHz. Matikan kedua papan sebelum mengubah kabel. Pengujian memakai program sementara di RAM Pico. Tidak ada perubahan firmware flash.
-
-Pada pengembangan awal, transfer panjang ke PC pernah menghasilkan data tidak lengkap. Versi ini memakai sesi persisten dengan blok Base64 dan jeda USB. Percobaan awal di atas 2 MHz tidak stabil. Pengujian akhir hanya mendukung 1 dan 2 MHz. Laju ini tidak mengukur Fmax chip atau kecepatan tampilan browser.
+Jika USB offline, periksa kabel data, tutup aplikasi serial lain dan muat ulang halaman. Pastikan hanya satu Pico MicroPython tersambung. Jika muncul error READY, CRC atau E1, simpan teks error dan hentikan pengujian. Periksa posisi pin saat daya mati. Jalankan kembali tanpa menulis flash. Untuk diagnosis kecepatan lebih rendah, ganti --mhz 2 menjadi --mhz 1 pada perintah terminal. Jangan laporkan percobaan gagal sebagai lulus.
 
 ## Instruksi untuk sesi berikutnya
 
-Gunakan folder proyek yang berisi sw/spi_bench.py. Baca docs/UJI_SPI.md dan ikuti langkah 3–6. Bandingkan timing.json baru dengan docs/evidence/spi_final untuk vektor sama. Laporkan semua kegagalan, rata-rata Pico, rata-rata host dan mismatch. Pertahankan RTL, Vivado, isi flash dan berkas milik pemilik Pico.
+Buka folder proyek yang memuat sw/spi_bench.py. Ikuti bagian C dengan persetujuan pengguna ketika Pico dan ZERO7 sudah terpasang. Periksa semua respons, hitung rata-rata dan jumlah mismatch. Bandingkan dengan docs/evidence/spi_final/dma2.json. Jangan mengubah RTL, flash atau file milik pemilik Pico. Gunakan bagian B untuk demonstrasi layar.

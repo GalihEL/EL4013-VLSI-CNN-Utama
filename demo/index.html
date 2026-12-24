@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZERO7 · EL Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b121a;color:#edf6fc;font:15px/1.45 system-ui}main{max-width:1250px;margin:auto;padding:22px 4vw}header,.line,nav,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #263644;padding-bottom:15px}b,small,output{font-family:Consolas,monospace}small{letter-spacing:.08em;color:#8ba9c1}header b{font-size:18px;letter-spacing:.09em}em{color:#60ebc6;font-style:normal}h1{letter-spacing:-.04em;margin:19px 0 3px;font-size:clamp(23px,3vw,36px)}p{margin:5px 0;color:#adc1d2}button,select,a{font:inherit;background:#142331;color:#d6e9fa;border:1px solid #344858;padding:9px 14px;border-radius:8px;cursor:pointer}button:hover,button.active{border-color:#5fdfbf;color:#69efd0;background:#12302e}button:disabled{opacity:.45;cursor:default}nav{margin:17px 0;gap:8px}nav button{flex:1;white-space:nowrap;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:0 0 8px}figcaption b{font-size:15px}.view{position:relative;aspect-ratio:1;background:#0c161e;border-radius:10px;overflow:hidden;border:1px solid #304151;display:grid;place-items:center}.view img{width:100%;display:block;image-rendering:pixelated}.view img:not([src]){display:none}.mid{border:2px solid #50d8b9;background:repeating-linear-gradient(45deg,#11232b,#11232b 2px,#112029 2px,#112029 9px)}#go{background:#65ebc7;color:#092824;font-weight:750;border-color:transparent}output{font-size:22px;display:block;white-space:nowrap}.stats{background:#13212e;border-radius:12px;padding:14px 18px;gap:18px;margin:10px 0}.stats div{flex:1}.stats small{font-size:11px}#msg{min-height:25px;color:#88d9c9;overflow-wrap:anywhere}.bad{color:#ffab87!important}a{font-size:13px;text-decoration:none}#tag{font:14px Consolas,monospace}#empty{text-align:center;color:#91b2c1}footer{font-size:12px;color:#91a8b9;margin-top:18px}select{max-width:100%}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:10px}figure:last-child{grid-column:1/-1;width:50%;margin:auto}figcaption{flex-direction:column}output{font-size:17px}.stats{gap:10px}nav button{padding:7px}body{font-size:13px}}
+@media(min-width:760px) and (max-height:950px){main{padding:10px 3vw;max-width:min(1280px,calc(300vh - 1000px));min-width:min(96vw,850px)}header{padding-bottom:5px}h1{margin:8px 0;font-size:24px}nav,.grid,.stats{margin:9px 0}.stats{padding:8px 16px}button,select{padding:6px 9px}footer{margin-top:8px}figcaption{padding-bottom:4px}#msg{display:inline-block;margin-right:12px}output{font-size:19px}}@media(min-width:760px) and (max-height:690px){.view{max-height:38vh}.view img{width:auto;height:38vh;max-width:100%}footer{display:none}main{min-width:96%}}
+</style>
+<main><header><b><em>ZERO7</em> / EL STUDIO</b><small>SPARTAN-7 &nbsp; • &nbsp; V3F &nbsp; / &nbsp; 125 MHz</small><span id=tag></span></header>
+<h1>Solar cell image restoration</h1><p id=desc></p><nav id=nav></nav>
+<div class=line><select id=kind aria-label="Mode"><option value=dma>ZERO7 live · SPI 2 MHz</option><option value=cpu>Software only · NumPy</option></select>
+<button id=go>▶ Process image</button><button id=auto>Run all five</button><button id=full>Full screen</button></div>
+<div class=grid>
+<figure><figcaption>01 &nbsp; Input <b id=before></b></figcaption><div class=view><img id=raw alt="Input terganggu"></div></figure>
+<figure><figcaption><em>02 &nbsp; Restored</em><b id=after></b></figcaption><div class="view mid"><span id=empty>Menunggu proses</span><img id=out alt="Restored"></div></figure>
+<figure><figcaption>03 &nbsp; Reference <small>ELPV</small></figcaption><div class=view><img id=ref alt="Citra sebelum gangguan"></div></figure>
+</div>
+<div class=stats><div><small>Δ PSNR</small><output id=delta>—</output></div><div><small id=timerlabel>WAKTU LAYAR</small><output id=timer>—</output></div><div><small id=linklabel>USB + PICO</small><output id=total>—</output></div><div><small id=buslabel>TRANSAKSI PICO</small><output id=bus>—</output></div></div>
+<p id=msg></p><a hidden id=download>Save PNG</a>
+<footer>128 × 128 · 8-bit EL · Synthetic degradation · Reference used for scoring only. Higher PSNR means lower pixel error. <br>ELPV · Buerhop-Lutz, Deitsch et al. · CC BY-NC-SA 4.0 · Resized and degraded samples.</footer><script>
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s,fmt=(x,n=2)=>x.toFixed(n),ms=x=>x==null?'—':fmt(x,1)+' ms'
+let samples=[],idx=0,playing=false,busy=false
+function select(i){
+ idx=i;const a=samples[i],cpu=$('kind').value=='cpu'
+ txt('desc','ELPV '+a.cell+'   /   '+(a.k==1?'Denoising':'Deblur + denoise · horizontal blur '+a.k+' px')+'   /   Noise σ = '+a.sigma+'   /   Bank predicted by reference · '+a.bank)
+ $('raw').src=a.raw;$('ref').src=a.ref;$('out').removeAttribute('src');$('empty').hidden=false;txt('empty','Ready to process')
+ txt('before',fmt(a.before)+' dB');for(let k of ['after','delta','timer','total','bus'])txt(k,'—')
+ txt('timerlabel','CLICK TO DISPLAY');txt('linklabel',cpu?'CPU TIME':'USB + PICO');txt('buslabel','PICO TRANSACTION')
+ $('msg').className='';txt('msg',cpu?'Software only · Local calculation':'Hardware · Each result must pass CRC and a 16,384-pixel comparison.')
+ $('download').hidden=true
+ Array.from($('nav').children).forEach((b,j)=>{b.className=i===j?'active':'';b.disabled=busy||playing})
+}
+function lock(){for(let k of ['kind','go'])$(k).disabled=busy||playing;$('auto').disabled=busy&&!playing;txt('auto',playing?'Stop':'Run all five');Array.from($('nav').children).forEach(b=>b.disabled=busy||playing)}
+async function processImage(){
+ busy=true;select(idx);lock();const kind=$('kind').value,a=samples[idx],start=performance.now()
+ txt('empty','Processing…');let interval=setInterval(()=>{txt('timer',ms(performance.now()-start))},30)
+ try{
+ const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,id:a.id,speed:2})}),v=await r.json()
+ if(!r.ok)throw Error(v.error)
+ $('out').src=v.image;await $('out').decode();$('empty').hidden=true
+ await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
+ txt('timer',ms(performance.now()-start));txt('total',ms(v.total));txt('bus',ms(v.ms))
+ txt('after',fmt(v.after)+' dB');let d=v.after-a.before;txt('delta',(d>0?'+':'')+fmt(d)+' dB')
+ txt('msg',v.source+(v.crc?' • CRC OK • 0 / 16,384 mismatches':'')+' • MAE '+fmt(v.mae)+' • MSE reduction '+fmt(100*(1-10**(-d/10)),1)+'%')
+ $('download').href=v.image;$('download').download='ELPV_'+a.cell+'_'+kind+'.png';$('download').hidden=false;return true
+ }catch(e){txt('timer','—');$('msg').className='bad';txt('msg',e.message);txt('empty','No verified output');return false}
+ finally{clearInterval(interval);busy=false;lock()}
+}
+$('kind').onchange=()=>select(idx)
+$('go').onclick=processImage;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+$('auto').onclick=async()=>{if(playing){playing=false;lock();return}playing=true;lock();for(let i=0;i<5&&playing;i++){idx=i;if(!await processImage())break;await new Promise(r=>setTimeout(r,2200))}playing=false;lock()}
+fetch('/samples').then(r=>r.json()).then(v=>{samples=v.samples;txt('tag',v.ports.length?'USB · '+v.ports.join(', '):'USB · offline');$('nav').replaceChildren(...samples.map((a,i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'  '+['Dark gradient','Diagonal lines','Cell edge','Bright boundary','Fine texture'][i];b.onclick=()=>select(i);return b}));select(0)})
+</script></html>
