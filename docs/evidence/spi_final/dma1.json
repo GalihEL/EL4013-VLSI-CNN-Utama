@@ -1,0 +1,82 @@
+[
+  {
+    "vector": 0,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.676,
+    "host_ms": 809.4369000173174,
+    "status": "a40ba43124",
+    "wrong": 0
+  },
+  {
+    "vector": 1,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.734,
+    "host_ms": 801.5547000104561,
+    "status": "a5a5e52817",
+    "wrong": 0
+  },
+  {
+    "vector": 2,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.544,
+    "host_ms": 798.4530999674462,
+    "status": "a5d74d516f",
+    "wrong": 0
+  },
+  {
+    "vector": 3,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.562,
+    "host_ms": 797.5093999993987,
+    "status": "a53e4dd3fc",
+    "wrong": 0
+  },
+  {
+    "vector": 4,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.547,
+    "host_ms": 802.5423000217415,
+    "status": "a46bd23be6",
+    "wrong": 0
+  },
+  {
+    "vector": 5,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.587,
+    "host_ms": 800.7428999990225,
+    "status": "a5f4c906ca",
+    "wrong": 0
+  },
+  {
+    "vector": 6,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.571,
+    "host_ms": 799.8369000270031,
+    "status": "a5ec43ba8f",
+    "wrong": 0
+  },
+  {
+    "vector": 7,
+    "trial": 0,
+    "mode": "dma",
+    "mhz": 1,
+    "pico_ms": 316.523,
+    "host_ms": 800.5259000346996,
+    "status": "a54ea6f210",
+    "wrong": 0
+  }
+]

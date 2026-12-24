@@ -13,3 +13,4 @@ vivado*.log
 *.bin
 *.mcs
 *.prm
+docs/evidence/spi_[0-9]*/

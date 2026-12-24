@@ -4,6 +4,20 @@ EL4013 VLSI · LSI Design Contest 2027 · Class 2 Level 3
 
 **[Unduh laporan HTML interaktif](https://raw.githubusercontent.com/GalihEL/EL4013-VLSI-CNN-Utama/main/Laporan.html)** atau unduh [ZIP proyek](https://github.com/GalihEL/EL4013-VLSI-CNN-Utama/archive/refs/heads/main.zip), ekstrak dan buka [Laporan.html](Laporan.html) di browser. Galeri publik memakai citra ELPV. Tabel pembanding, kegagalan per gambar, ekspor CSV, hasil deteksi, serta laporan Vivado tersedia offline.
 
+## Pembaruan pengujian SPI eksternal · 24 Desember 2026
+
+**[Panduan uji ulang Pico dan ZERO7](docs/UJI_SPI.md)** · [Laporan sintesis bawaan Vivado](fpga/reports/synth.rpt) · [Timing](fpga/reports/timing.rpt) · [Utilisasi](fpga/reports/util.rpt) · [XDC](fpga/spi.xdc)
+
+V3F tetap menggunakan RTL dan bitstream 125 MHz yang sama. Perubahan ada di software Pico dan host. Pengukuran berikut menggunakan delapan vektor yang sama, satu sesi serial persisten per baris. Angka 992,72 ms di Laporan.html merupakan hasil PIO awal 22 Desember.
+
+| Mode | Transaksi cocok | Rerata Pico | Rerata PC termasuk USB |
+|---|---:|---:|---:|
+| [PIO 1 MHz](docs/evidence/spi_final/pio1.json) | 8/8 | 986,28 ms | 1.415,78 ms |
+| [PIO + DMA 1 MHz](docs/evidence/spi_final/dma1.json) | 8/8 | 316,59 ms | 801,33 ms |
+| [PIO + DMA 2 MHz](docs/evidence/spi_final/dma2.json) | 24/24 | 178,08 ms | 662,97 ms |
+
+Semua piksel dan CRC sesuai. Timer Pico mencakup pertukaran SPI, jeda dan pemeriksaan status. Timer PC mencakup kirim hingga terima melalui USB, di luar pembukaan sesi dan render. Frekuensi nominal berlaku saat burst. DMA memakai polling READY menggantikan jeda tetap 4 ms. Pengujian ini juga mencakup perbaikan transport USB. Pengaruh DMA secara terpisah belum diisolasi.
+
 ## Desain final
 
 Satu sel EL berukuran 128 × 128 grayscale 8 bit masuk lewat SPI. Mode diam melakukan denoising. Mode bergerak menangani blur horizontal K5, K7 atau K9 dan noise. Host memasok profil. FIR simetris 15 tap memakai empat DSP. Statistik antarbaris memilih bank bobot untuk satu CNN residual INT8 tiga lapis 3 × 3 dengan 72 DSP. V3F menyaring SCLK dan CS memakai lima sampel berurutan.
@@ -49,7 +63,7 @@ Untuk pengujian eksternal, pastikan ZERO7 sudah menjalankan bitstream V3F. Konfi
 | CS | GP17 | 22 | 24 |
 | READY | GP20 | 26 | 15 |
 
-Gunakan Pico RP2040 125 MHz dengan MicroPython, GP20 sebagai input dan tanpa program startup yang menggerakkan pin READY. Ganti COM6 sesuai perangkat. Jalankan satu ulangan dahulu. Tiga ulangan berikutnya bersifat opsional.
+Untuk pengujian terbaru ikuti [panduan DMA](docs/UJI_SPI.md). Perintah di bawah mereproduksi baseline lama. Gunakan Pico RP2040 125 MHz dengan MicroPython, GP20 sebagai input dan tanpa program startup yang menggerakkan pin READY. Ganti COM6 sesuai perangkat. Jalankan satu ulangan dahulu. Tiga ulangan berikutnya bersifat opsional.
 
 ~~~sh
 python -m pip install mpremote pyserial
